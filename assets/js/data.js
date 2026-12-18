@@ -79,7 +79,7 @@ export const I18N = {
     "cv.label": "Curriculum Vitae & Track Record",
     "cv.printBtn": "Print CV / PDF ↗",
     "cv.careerHeading": "Academic, Policy & Consulting Experience",
-    "cv.eduHeading": "Academic Education",
+    "cv.eduHeading": "Education",
     "contact.eyebrow": "CONNECT & COLLABORATE",
     "contact.title": "Get in Touch",
     "contact.sub":
@@ -860,8 +860,8 @@ export const TIMELINE_EDU = [
     periodEn: "2022 — 2026",
     current: false,
     role: {
-      en: "Doctor of Philosophy (Ph.D. / Dr.) — Electrical Engineering & Informatics",
-      id: "Doktor (Dr. / Ph.D.) — Teknik Elektro & Informatika",
+      en: "Doctor of Philosophy (Dr.) — Electrical Engineering & Informatics",
+      id: "Doktor (Dr.) — Teknik Elektro & Informatika",
     },
     org: "School of Electrical Engineering and Informatics (STEI), Institut Teknologi Bandung (ITB)",
     desc: {
@@ -870,31 +870,31 @@ export const TIMELINE_EDU = [
     },
   },
   {
-    period: "2013",
-    periodEn: "2013",
+    period: "2025",
+    periodEn: "2025",
     current: false,
     role: {
-      en: "Master of Engineering (M.T. / M.Sc.) — Electrical Engineering",
-      id: "Magister Teknik (M.T. / M.Sc.) — Teknik Elektro",
+      en: "Research Exchange — Computer Science",
+      id: "Research Exchange — Computer Science",
     },
-    org: "Institut Teknologi Bandung (ITB)",
+    org: "Nanyang Technological University (NTU) Singapore",
     desc: {
-      en: "Specialized in control systems, intelligent computation, optimization algorithms, and electrical engineering.",
-      id: "Pendalaman sistem kendali, komputasi cerdas, optimasi, dan rekayasa teknik elektro.",
+      en: "Specialized in AI Safety, Digital Trust and Smart System",
+      id: "Specialized in AI Safety, Digital Trust and Smart System",
     },
   },
   {
-    period: "2010",
-    periodEn: "2010",
+    period: "2025",
+    periodEn: "2025",
     current: false,
     role: {
-      en: "Bachelor of Education (S.Pd. / B.Ed.) — Electrical Engineering Education",
-      id: "Sarjana Pendidikan (S.Pd. / B.Ed.) — Pendidikan Teknik Elektro",
+      en: "Research Exchange — Computer Science",
+      id: "Research Exchange — Computer Science",
     },
-    org: "Universitas Pendidikan Indonesia (UPI), Bandung",
+    org: "Nanyang Technological University (NTU) Singapore",
     desc: {
-      en: "Foundational training in electrical engineering principles and engineering pedagogy.",
-      id: "Fondasi teknik elektro dan pedagogi pendidikan teknologi.",
+      en: "Specialized in AI Safety, Digital Trust and Smart System",
+      id: "Specialized in AI Safety, Digital Trust and Smart System",
     },
   },
 ];
