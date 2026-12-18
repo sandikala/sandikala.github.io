@@ -865,8 +865,8 @@ export const TIMELINE_EDU = [
     },
     org: "School of Electrical Engineering and Informatics (STEI), Institut Teknologi Bandung (ITB)",
     desc: {
-      en: "Doctoral research on Unified & Sustainable Sensing as a Service (USSenaaS), adaptive vehicular sensing, and hybrid HE-SMPC privacy preservation for Smart X ecosystems (Advisors: Prof. Suhono Harso Supangkat & Dr. Fadhil Hidayat).",
-      id: "Riset doktoral pada Unified & Sustainable Sensing as a Service (USSenaaS), adaptive vehicular sensing, dan privasi hibrida HE-SMPC untuk Smart X (Promotor: Prof. Dr. Ir. Suhono Harso Supangkat, M.Eng. & Dr. Fadhil Hidayat, S.Kom., M.T.).",
+      en: "Doctoral research on Unified & Sustainable Sensing as a Service (USSenaaS), adaptive vehicular sensing, and hybrid HE-SMPC privacy preservation for Smart X ecosystems.",
+      id: "Riset doktoral pada Unified & Sustainable Sensing as a Service (USSenaaS), adaptive vehicular sensing, dan privasi hibrida HE-SMPC untuk Smart X.",
     },
   },
   {
