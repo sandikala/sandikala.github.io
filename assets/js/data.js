@@ -79,7 +79,7 @@ export const I18N = {
     "cv.label": "Curriculum Vitae & Track Record",
     "cv.printBtn": "Print CV / PDF ↗",
     "cv.careerHeading": "Academic, Policy & Consulting Experience",
-    "cv.eduHeading": "Education",
+    "cv.eduHeading": "Education and Research Experience",
     "contact.eyebrow": "CONNECT & COLLABORATE",
     "contact.title": "Get in Touch",
     "contact.sub":
