@@ -1,28 +1,117 @@
 /**
- * Data Profil Profesional — Dr. Mindit Eriyadi (sensing.web.id)
- * Tervalidasi per Desember 2026 dari:
- * - Digilib / STEI ITB (Doktor S3 Teknik Elektro & Informatika, NIM 33222023)
- * - ORCID (0000-0002-5842-3212)
- * - OpenAlex (A5053944724 — 43 works, 190 citations, h-index 8, i10-index 6)
- * - SINTA Kemdiktisaintek (ID 6788447 — Score ~913)
- * - GitHub (@sandikala)
+ * Professional Profile Data — Dr. Mindit Eriyadi (sensing.web.id)
+ * Default language: English (EN), with Indonesian (ID) toggle.
+ * Verified records: STEI ITB (Ph.D.), Telkom University, ORCID (0000-0002-5842-3212),
+ * Google Scholar (kDosCjgAAAAJ), OpenAlex (A5053944724), SINTA (6788447), GitHub (@sandikala).
  */
 
 export const PROFILE = {
   name: "Dr. Mindit Eriyadi",
-  fullName: "Dr. Mindit Eriyadi, S.Pd., M.T.",
+  fullName: "Dr. Mindit Eriyadi",
   email: "mindit@telkomuniversity.ac.id",
   domain: "sensing.web.id",
   githubUser: "sandikala",
   orcid: "0000-0002-5842-3212",
   sintaId: "6788447",
   sintaUrl: "https://sinta.kemdiktisaintek.go.id/authors/profile/6788447",
+  scholarUrl: "https://scholar.google.com/citations?user=kDosCjgAAAAJ&hl=en",
   openAlexId: "A5053944724",
-  // Foto profil resmi yang tampil pada bagian About
   photoUrl: "./assets/img/profile.jpg",
 };
 
 export const I18N = {
+  en: {
+    "nav.about": "ABOUT",
+    "nav.research": "RESEARCH",
+    "nav.projects": "PROJECTS",
+    "nav.cv": "CV",
+    "nav.contact": "CONTACT",
+    "hud.palette": "Palette",
+    "hud.reset": "Reset",
+    "hero.eyebrow": "ASSISTANT PROFESSOR · TELKOM UNIVERSITY · PH.D., ITB",
+    "hero.minimize": "Minimize",
+    "hero.showInfo": "Show Info ↑",
+    "hero.desc":
+      "Ph.D. in Electrical Engineering &amp; Informatics from <strong>Institut Teknologi Bandung (ITB)</strong> and <strong>Assistant Professor at Telkom University</strong>. Architecting <em>Unified &amp; Sustainable Sensing as a Service (USSenaaS)</em>, privacy-preserving <em>vehicular sensing (HE-SMPC)</em>, and intelligent AIoT systems for sustainable Smart X ecosystems.",
+    "hero.ctaBio": "Research Bio ↓",
+    "hero.ctaPub": "Publications →",
+    "hero.ctaCv": "CV",
+    "hero.copyEmail": "Copy Email",
+    "about.label": "About",
+    "about.miniDesc":
+      "Assistant Professor &amp; Researcher at Telkom University and active member of the Intelligent Sensing – IoT (IS-IoT) Centre of Excellence. Ph.D., STEI ITB. Motto: <em>“Keep Foolish, Keep Hungry”</em>.",
+    "about.sintaSub": "SINTA Score ~913 →",
+    "about.p1":
+      "I am <strong>Dr. Mindit Eriyadi</strong>, an <strong>Assistant Professor and Researcher at Telkom University</strong>, Bandung, Indonesia, and an active researcher at the <strong>Intelligent Sensing – IoT (IS-IoT) Centre of Excellence</strong>. I earned my Doctorate (Ph.D.) in Electrical Engineering and Informatics from the <strong>School of Electrical Engineering and Informatics (STEI), Institut Teknologi Bandung (ITB)</strong>, following my Master of Engineering (M.T.) in Electrical Engineering from ITB and Bachelor of Education (S.Pd.) in Electrical Engineering Education from Universitas Pendidikan Indonesia (UPI).",
+    "about.p2":
+      "My research sits at the intersection of <em>Intelligent Sensing</em>, <em>AIoT</em>, machine learning, and sustainable smart cities. Collaborating across ITB and Telkom University, I introduced <a href=\"#research\" class=\"link-emerald\">USSenaaS</a> (<em>IEEE Access</em> Vol. 13, 2025), architected <a href=\"#portfolio\" class=\"link-cyan\">Adaptive Vehicular Sensing &amp; HE-SMPC</a> (<em>ICT Express</em>, 2026) for privacy-preserving urban telemetry, and evaluated the <a href=\"#portfolio\" class=\"link-emerald\">CitySensing</a> environmental dashboard through UX studies (<em>IEEE ICISS</em>, 2026).",
+    "about.p3":
+      "Beyond academia, I have advised national and international transformation initiatives—including serving as an <strong>Expert Consultant for the UNDP Partnership for Market Readiness (PMR) Indonesia</strong> on energy-sector GHG mitigation and MRV systems, and as a member of the <strong>ICT Expert Team</strong> for Indonesia's education digital transformation program. I also maintain open research code and interactive engineering courseware on <a href=\"https://github.com/sandikala\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"link-underline\">GitHub @sandikala</a>.",
+    "metrics.works": "Indexed Works",
+    "metrics.citations": "Scholar Citations",
+    "metrics.hindex": "h-index (i10: 8)",
+    "metrics.sinta": "SINTA Score",
+    "metrics.sync": "Sync Live",
+    "research.label": "Research & Publications",
+    "research.allPapers": "All 43+ Works →",
+    "hl.c1":
+      "Integrates adaptive vehicular sensor selection with hybrid Homomorphic Encryption and Secure Multi-Party Computation for privacy-preserving smart cities.",
+    "hl.c2":
+      "Reinvents Sensing as a Service as a unified, sustainable AIoT framework designed to scale across diverse Smart X domains (Vol. 13, pp. 65121–65137).",
+    "hl.c3":
+      "Evaluates the user experience (UEQ) of the CitySensing urban environmental dashboard and positions digital media within Urban Digital Triplets.",
+    "hl.readDoi": "View publication & DOI →",
+    "arch.eyebrow": "INTERACTIVE USSenaaS ARCHITECTURE",
+    "arch.title": "Four Layers of Unified & Sustainable Intelligent Sensing",
+    "pub.filterAll": "All",
+    "pub.filterJournal": "International Journals",
+    "pub.filterConf": "IEEE Conferences",
+    "pub.filterIp": "Datasets & IP",
+    "pub.filterComm": "Community Impact",
+    "pub.citeHint": "Click “Cite” for verified IEEE & BibTeX formats",
+    "port.coreLabel": "Core Science & Systems",
+    "port.coreRight": "Primary Research",
+    "port.coreDesc":
+      "Urban sensing architectures, hybrid cryptographic privacy pipelines, field AIoT prototypes, and registered software IP.",
+    "port.labLabel": "Open Lab & Course Portals",
+    "port.labDesc":
+      "Interactive web laboratories and engineering courseware hosted free on GitHub Pages.",
+    "cv.label": "Curriculum Vitae & Track Record",
+    "cv.printBtn": "Print CV / PDF ↗",
+    "cv.careerHeading": "Academic, Policy & Consulting Experience",
+    "cv.eduHeading": "Academic Education",
+    "contact.eyebrow": "CONNECT & COLLABORATE",
+    "contact.title": "Get in Touch",
+    "contact.sub":
+      "Open to international research partnerships in Smart Cities & AIoT, joint publications, policy & technical advisory, and keynote invitations.",
+    "contact.whyTitle": "WHY TO CONNECT",
+    "contact.t1Title": "Research & Joint Publications:",
+    "contact.t1Desc":
+      "USSenaaS, Smart Cities, vehicular sensing, HE-SMPC privacy preservation, competitive research grants, and international peer review.",
+    "contact.t2Title": "Keynotes, Seminars & Workshops:",
+    "contact.t2Desc":
+      "Invited talks on AIoT & Smart X architectures, IoT prototyping workshops, and Generative AI for engineering education.",
+    "contact.t3Title": "Advisory, MRV & Smart Systems:",
+    "contact.t3Desc":
+      "Environmental telemetry dashboards, GHG/energy MRV frameworks, smart street lighting optimization, and digital transformation.",
+    "contact.t4Title": "Academic Supervision & Mentoring:",
+    "contact.t4Desc":
+      "Research supervision, capstone projects, and collaborative engineering labs at Telkom University.",
+    "contact.directLabel": "DIRECT EMAIL OUTREACH:",
+    "contact.formBadge": "SMART INQUIRY COMPOSER",
+    "contact.formNote": "100% static · zero trackers",
+    "contact.fieldTopic": "Topic",
+    "contact.fieldName": "Your Name",
+    "contact.fieldOrg": "Institution / Organization",
+    "contact.fieldMsg": "Message Summary",
+    "contact.sendEmail": "Open in Email Client",
+    "contact.copyDraft": "Copy Message Draft",
+    "footer.meta":
+      "Bandung, Indonesia • Assistant Professor, Telkom University • Ph.D., STEI ITB • Intelligent Sensing • AIoT • Smart X",
+    "footer.top": "Top ↑",
+    "modal.citeEyebrow": "ACADEMIC CITATION FORMAT",
+    "modal.copyCite": "Copy Citation",
+  },
   id: {
     "nav.about": "ABOUT",
     "nav.research": "RESEARCH",
@@ -35,21 +124,21 @@ export const I18N = {
     "hero.minimize": "Minimize",
     "hero.showInfo": "Show Info ↑",
     "hero.desc":
-      "Doktor Teknik Elektro &amp; Informatika dari <strong>Institut Teknologi Bandung (ITB)</strong> dan <strong>Assistant Professor di Universitas Telkom</strong>. Merancang <em>Unified &amp; Sustainable Sensing as a Service (USSenaaS)</em>, <em>vehicular sensing</em> berprivasi (<em>HE-SMPC</em>), serta sistem AIoT &amp; multimedia interaktif untuk ekosistem Smart X.",
+      "Doktor Teknik Elektro &amp; Informatika dari <strong>Institut Teknologi Bandung (ITB)</strong> dan <strong>Assistant Professor di Universitas Telkom</strong>. Merancang <em>Unified &amp; Sustainable Sensing as a Service (USSenaaS)</em>, <em>vehicular sensing</em> berprivasi (<em>HE-SMPC</em>), serta sistem AIoT cerdas untuk ekosistem Smart X berkelanjutan.",
     "hero.ctaBio": "Profil Riset ↓",
     "hero.ctaPub": "Publikasi →",
     "hero.ctaCv": "CV",
     "hero.copyEmail": "Salin Email",
     "about.label": "About",
     "about.miniDesc":
-      "Assistant Professor di D4 Teknologi Rekayasa Multimedia (FIT), KK Multimedia &amp; Interactive Technology (MIT), dan PUI-PT IS-IoT Telkom University. Doktor STEI ITB. Motto: <em>“Keep Foolish, Keep Hungry”</em>.",
-    "about.sintaSub": "SINTA Score ~913 →",
+      "Assistant Professor &amp; Peneliti di Universitas Telkom serta peneliti aktif di Intelligent Sensing – IoT (IS-IoT) Centre of Excellence. Doktor STEI ITB. Motto: <em>“Keep Foolish, Keep Hungry”</em>.",
+    "about.sintaSub": "Skor SINTA ~913 →",
     "about.p1":
-      "Saya adalah <strong>Dr. Mindit Eriyadi</strong>, lulusan <strong>Program Doktor (S3) Teknik Elektro dan Informatika dari Sekolah Teknik Elektro dan Informatika (STEI), Institut Teknologi Bandung (ITB)</strong>, dan saat ini bertugas sebagai <strong>Assistant Professor di Universitas Telkom (Telkom University)</strong>, Bandung, pada Program Studi D4 Teknologi Rekayasa Multimedia, Fakultas Ilmu Terapan. Sebelumnya saya menyelesaikan S1 Pendidikan Teknik Elektro (2010) serta Magister Teknik Elektro (M.T.) di <strong>ITB</strong> (2013).",
+      "Saya adalah <strong>Dr. Mindit Eriyadi</strong>, <strong>Assistant Professor dan Peneliti di Universitas Telkom</strong>, Bandung, Indonesia, serta peneliti aktif di <strong>Intelligent Sensing – IoT (IS-IoT) Centre of Excellence</strong>. Saya meraih gelar Doktor (S3) Teknik Elektro dan Informatika dari <strong>Sekolah Teknik Elektro dan Informatika (STEI), Institut Teknologi Bandung (ITB)</strong>, setelah sebelumnya menamatkan Magister Teknik Elektro (M.T.) di ITB dan S1 Pendidikan Teknik Elektro di Universitas Pendidikan Indonesia (UPI).",
     "about.p2":
-      "Fokus riset saya berada di persimpangan <em>Intelligent Sensing</em>, <em>AIoT</em>, dan sistem kota cerdas berkelanjutan. Bersama tim riset ITB dan Universitas Telkom, saya merumuskan kerangka <a href=\"#research\" class=\"link-emerald\">USSenaaS</a> (<em>IEEE Access</em> Vol. 13, 2025), mengembangkan arsitektur <a href=\"#portfolio\" class=\"link-cyan\">Adaptive Vehicular Sensing &amp; HE-SMPC</a> (<em>ICT Express</em>, 2026) untuk menjaga privasi data penginderaan urban, serta memvalidasi pengalaman pengguna dasbor <a href=\"#portfolio\" class=\"link-emerald\">CitySensing</a> melalui studi UEQ (<em>IEEE ICISS</em>, 2026).",
+      "Fokus riset saya berada di persimpangan <em>Intelligent Sensing</em>, <em>AIoT</em>, pembelajaran mesin, dan kota cerdas berkelanjutan. Bersama tim riset ITB dan Universitas Telkom, saya merumuskan kerangka <a href=\"#research\" class=\"link-emerald\">USSenaaS</a> (<em>IEEE Access</em> Vol. 13, 2025), mengembangkan arsitektur <a href=\"#portfolio\" class=\"link-cyan\">Adaptive Vehicular Sensing &amp; HE-SMPC</a> (<em>ICT Express</em>, 2026) untuk melindungi privasi telemetri urban, serta mengevaluasi pengalaman pengguna dasbor <a href=\"#portfolio\" class=\"link-emerald\">CitySensing</a> melalui studi UEQ (<em>IEEE ICISS</em>, 2026).",
     "about.p3":
-      "Selain aktif di pusat unggulan <strong>PUI-PT Intelligent Sensing - IoT (IS-IoT) Universitas Telkom</strong> dengan rekam jejak SINTA Score ~913 dan 43+ karya ilmiah terindeks, saya membangun portal pembelajaran web interaktif terbuka bagi mahasiswa D4 TRM di <a href=\"https://github.com/sandikala\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"link-underline\">GitHub @sandikala</a>, mendaftarkan karya cipta HKI, serta mengkaji pemanfaatan <em>Generative AI</em> bagi pendidikan vokasi.",
+      "Di luar riset kampus, saya berpengalaman mendampingi inisiatif transformasi nasional dan internasional—termasuk sebagai <strong>Konsultan Ahli untuk UNDP Partnership for Market Readiness (PMR) Indonesia</strong> dalam mitigasi emisi GRK dan sistem MRV sektor energi, serta anggota <strong>Tim Ahli TIK</strong> Program Transformasi Digital Kementerian Pendidikan. Saya juga mengelola kode riset terbuka dan portal pembelajaran interaktif di <a href=\"https://github.com/sandikala\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"link-underline\">GitHub @sandikala</a>.",
     "metrics.works": "Karya Terindeks",
     "metrics.citations": "Sitasi Scholar",
     "metrics.hindex": "h-index (i10: 8)",
@@ -60,7 +149,7 @@ export const I18N = {
     "hl.c1":
       "Mengintegrasikan seleksi sensor kendaraan adaptif dengan proteksi privasi hibrida Homomorphic Encryption dan Secure Multi-Party Computation untuk kota cerdas.",
     "hl.c2":
-      "Merumuskan kembali paradigma Sensing as a Service menjadi kerangka terpadu dan berkelanjutan berbasis AIoT untuk skalabilitas berbagai ekosistem Smart X (Vol. 13, pp. 65121–65137).",
+      "Merumuskan kembali paradigma Sensing as a Service menjadi kerangka terpadu dan berkelanjutan berbasis AIoT untuk berbagai ekosistem Smart X (Vol. 13, hlm. 65121–65137).",
     "hl.c3":
       "Evaluasi pengalaman pengguna (UEQ) dasbor pemantauan lingkungan urban CitySensing serta pemosisian media digital dalam kerangka Urban Digital Triplets.",
     "hl.readDoi": "Lihat publikasi & DOI →",
@@ -78,28 +167,28 @@ export const I18N = {
       "Arsitektur penginderaan perkotaan, sistem privasi hibrida HE-SMPC, prototipe AIoT lapangan, dan modul perangkat lunak ber-HKI.",
     "port.labLabel": "Open Lab & Course Portals",
     "port.labDesc":
-      "Portal praktikum web interaktif D4 Teknologi Rekayasa Multimedia (TRM) yang dihosting gratis di GitHub Pages.",
-    "cv.label": "Curriculum Vitae & Journey",
+      "Laboratorium web interaktif dan portal pembelajaran teknik yang dihosting gratis di GitHub Pages.",
+    "cv.label": "Curriculum Vitae & Rekam Jejak",
     "cv.printBtn": "Cetak CV / PDF ↗",
-    "cv.careerHeading": "Karier Akademik & Afiliasi Riset",
+    "cv.careerHeading": "Pengalaman Akademik, Kebijakan & Konsultansi",
     "cv.eduHeading": "Pendidikan Akademik",
     "contact.eyebrow": "CONNECT & COLLABORATE",
     "contact.title": "Mari Berkolaborasi",
     "contact.sub":
-      "Terbuka untuk kemitraan riset Smart City & AIoT, publikasi ilmiah bersama, undangan seminar/workshop, dan konsultasi sistem cerdas.",
+      "Terbuka untuk kemitraan riset internasional Smart City & AIoT, publikasi ilmiah bersama, konsultansi teknis/kebijakan, dan undangan pembicara.",
     "contact.whyTitle": "AREA KOLABORASI",
     "contact.t1Title": "Riset & Publikasi Bersama:",
     "contact.t1Desc":
       "USSenaaS, Smart City, vehicular sensing, privasi data HE-SMPC, hibah kompetitif, serta peer-review jurnal internasional.",
     "contact.t2Title": "Seminar, Keynote & Workshop:",
     "contact.t2Desc":
-      "Kuliah tamu AIoT & Smart X, pelatihan perangkat IoT, dan pemanfaatan Generative AI untuk pendidikan vokasi.",
-    "contact.t3Title": "Prototipe & Konsultasi Industri:",
+      "Kuliah tamu arsitektur AIoT & Smart X, lokakarya prototipe IoT, dan pemanfaatan Generative AI dalam pendidikan teknik.",
+    "contact.t3Title": "Konsultansi, MRV & Sistem Cerdas:",
     "contact.t3Desc":
-      "Dashboard sensor lingkungan, efisiensi energi penerangan jalan cerdas, otomasi PLC, dan digitalisasi IKM.",
-    "contact.t4Title": "Bimbingan Akademik & Mahasiswa:",
+      "Dashboard telemetri lingkungan, sistem MRV emisi GRK/energi, efisiensi PJU cerdas, dan strategi transformasi digital.",
+    "contact.t4Title": "Pembimbingan Akademik & Riset:",
     "contact.t4Desc":
-      "Konsultasi proyek akhir, mata kuliah D4 Teknologi Rekayasa Multimedia, dan riset mahasiswa.",
+      "Bimbingan tugas akhir, riset mahasiswa, dan kolaborasi laboratorium di Universitas Telkom.",
     "contact.directLabel": "DIRECT EMAIL OUTREACH:",
     "contact.formBadge": "SMART INQUIRY COMPOSER",
     "contact.formNote": "100% statis · tanpa pelacak",
@@ -114,98 +203,6 @@ export const I18N = {
     "footer.top": "Top ↑",
     "modal.citeEyebrow": "FORMAT SITASI AKADEMIK",
     "modal.copyCite": "Salin Sitasi",
-  },
-  en: {
-    "nav.about": "ABOUT",
-    "nav.research": "RESEARCH",
-    "nav.projects": "PROJECTS",
-    "nav.cv": "CV",
-    "nav.contact": "CONTACT",
-    "hud.palette": "Palette",
-    "hud.reset": "Reset",
-    "hero.eyebrow": "ASSISTANT PROFESSOR · TELKOM UNIVERSITY · PH.D. STEI ITB",
-    "hero.minimize": "Minimize",
-    "hero.showInfo": "Show Info ↑",
-    "hero.desc":
-      "Ph.D. in Electrical Engineering &amp; Informatics from <strong>Institut Teknologi Bandung (ITB)</strong> and <strong>Assistant Professor at Telkom University</strong>. Architecting <em>Unified &amp; Sustainable Sensing as a Service (USSenaaS)</em>, privacy-preserving <em>vehicular sensing (HE-SMPC)</em>, and AIoT multimedia systems for Smart X.",
-    "hero.ctaBio": "Research Bio ↓",
-    "hero.ctaPub": "Publications →",
-    "hero.ctaCv": "CV",
-    "hero.copyEmail": "Copy Email",
-    "about.label": "About",
-    "about.miniDesc":
-      "Assistant Professor in D4 Multimedia Engineering Technology (FIT), Multimedia &amp; Interactive Technology (MIT) Research Group, and PUI-PT IS-IoT Telkom University. Ph.D., STEI ITB. Motto: <em>“Keep Foolish, Keep Hungry”</em>.",
-    "about.sintaSub": "SINTA Score ~913 →",
-    "about.p1":
-      "I am <strong>Dr. Mindit Eriyadi</strong>, holding a <strong>Doctorate (Ph.D.) in Electrical Engineering and Informatics from the School of Electrical Engineering and Informatics (STEI), Institut Teknologi Bandung (ITB)</strong>, and currently serving as an <strong>Assistant Professor at Telkom University</strong>, Bandung (Applied Bachelor in Multimedia Engineering Technology, School of Applied Science). Earlier, I earned my B.Ed. in Electrical Engineering Education (2010) and M.Sc. (M.T.) in Electrical Engineering from <strong>ITB</strong> (2013).",
-    "about.p2":
-      "My scholarship lies at the intersection of <em>Intelligent Sensing</em>, <em>AIoT</em>, and sustainable smart cities. Collaborating across ITB and Telkom University, I introduced <a href=\"#research\" class=\"link-emerald\">USSenaaS</a> (<em>IEEE Access</em> Vol. 13, 2025), designed <a href=\"#portfolio\" class=\"link-cyan\">Adaptive Vehicular Sensing &amp; HE-SMPC</a> (<em>ICT Express</em>, 2026) for privacy-preserving urban sensing, and validated the <a href=\"#portfolio\" class=\"link-emerald\">CitySensing</a> dashboard UX through UEQ studies (<em>IEEE ICISS</em>, 2026).",
-    "about.p3":
-      "Active within the <strong>PUI-PT Intelligent Sensing - IoT (IS-IoT) Center of Excellence at Telkom University</strong> with a SINTA score of ~913 and 43+ indexed publications, I also build open interactive web courseware for D4 TRM students on <a href=\"https://github.com/sandikala\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"link-underline\">GitHub @sandikala</a>, register applied software IP, and study <em>Generative AI</em> adoption in vocational education.",
-    "metrics.works": "Indexed Works",
-    "metrics.citations": "Scholar Citations",
-    "metrics.hindex": "h-index (i10: 8)",
-    "metrics.sinta": "SINTA Score",
-    "metrics.sync": "Sync Live",
-    "research.label": "Research & Publications",
-    "research.allPapers": "All 43+ Works →",
-    "hl.c1":
-      "Combines adaptive vehicular sensor selection with hybrid Homomorphic Encryption and Secure Multi-Party Computation for privacy-preserving smart cities.",
-    "hl.c2":
-      "Reinvents Sensing as a Service into a unified, sustainable AIoT architecture built to scale across diverse Smart X domains (Vol. 13, pp. 65121–65137).",
-    "hl.c3":
-      "User Experience Questionnaire (UEQ) evaluation of the CitySensing urban environmental dashboard and positioning of digital media in Urban Digital Triplets.",
-    "hl.readDoi": "View publication & DOI →",
-    "arch.eyebrow": "INTERACTIVE USSenaaS ARCHITECTURE",
-    "arch.title": "4 Layers of Unified & Sustainable Intelligent Sensing",
-    "pub.filterAll": "All",
-    "pub.filterJournal": "International Journals",
-    "pub.filterConf": "IEEE Conferences",
-    "pub.filterIp": "Datasets & IP",
-    "pub.filterComm": "Community Impact",
-    "pub.citeHint": "Click “Cite” for verified IEEE & BibTeX formats",
-    "port.coreLabel": "Core Science & Systems",
-    "port.coreRight": "Primary Research",
-    "port.coreDesc":
-      "Urban sensing architectures, hybrid cryptographic privacy pipelines, field AIoT prototypes, and copyrighted software modules.",
-    "port.labLabel": "Open Lab & Course Portals",
-    "port.labDesc":
-      "Interactive web labs and courseware for D4 Multimedia Engineering Technology (TRM) hosted free on GitHub Pages.",
-    "cv.label": "Curriculum Vitae & Journey",
-    "cv.printBtn": "Print CV / PDF ↗",
-    "cv.careerHeading": "Academic Roles & Research Affiliations",
-    "cv.eduHeading": "Academic Education",
-    "contact.eyebrow": "CONNECT & COLLABORATE",
-    "contact.title": "Get in Touch",
-    "contact.sub":
-      "Open to Smart City & AIoT research partnerships, joint journal publications, speaking invitations, and applied smart system consulting.",
-    "contact.whyTitle": "WHY TO CONNECT",
-    "contact.t1Title": "Research & Joint Publications:",
-    "contact.t1Desc":
-      "USSenaaS, Smart City, vehicular sensing, HE-SMPC privacy preservation, competitive grants, and international peer review.",
-    "contact.t2Title": "Keynotes, Seminars & Workshops:",
-    "contact.t2Desc":
-      "Guest lectures on AIoT & Smart X architectures, IoT prototyping workshops, and Generative AI for vocational teaching.",
-    "contact.t3Title": "Prototyping & Industry Consulting:",
-    "contact.t3Desc":
-      "Environmental telemetry dashboards, smart street lighting energy optimization, PLC automation, and SME digitalization.",
-    "contact.t4Title": "Student Supervision & Academic Inquiries:",
-    "contact.t4Desc":
-      "Capstone mentorship, D4 Multimedia Engineering Technology coursework, and undergraduate research.",
-    "contact.directLabel": "DIRECT EMAIL OUTREACH:",
-    "contact.formBadge": "SMART INQUIRY COMPOSER",
-    "contact.formNote": "100% static · zero trackers",
-    "contact.fieldTopic": "Topic",
-    "contact.fieldName": "Your Name",
-    "contact.fieldOrg": "Institution / Organization",
-    "contact.fieldMsg": "Message Summary",
-    "contact.sendEmail": "Open in Email Client",
-    "contact.copyDraft": "Copy Message Draft",
-    "footer.meta":
-      "Bandung, Indonesia • Assistant Professor, Telkom University • Ph.D., STEI ITB • Intelligent Sensing • AIoT • Smart X",
-    "footer.top": "Top ↑",
-    "modal.citeEyebrow": "ACADEMIC CITATION FORMAT",
-    "modal.copyCite": "Copy Citation",
   },
 };
 
@@ -240,23 +237,23 @@ export const ARCH_LAYERS = [
   {
     code: "LAYER 04 · APPLICATION & DIGITAL TRIPLETS",
     title: {
-      id: "Smart X & Urban Digital Triplets",
       en: "Smart X & Urban Digital Triplets",
+      id: "Smart X & Urban Digital Triplets",
     },
     desc: {
-      id: "Menerjemahkan aliran data sensing tervalidasi menjadi keputusan operasional serta antarmuka publik yang intuitif melalui dasbor CitySensing dan kerangka Urban Digital Triplets.",
-      en: "Translates verified sensing streams into operational decisions and intuitive public interfaces through CitySensing dashboards and Urban Digital Triplets.",
+      en: "Translates validated sensing streams into operational intelligence and human-centered interfaces through CitySensing dashboards and the Urban Digital Triplets paradigm.",
+      id: "Menerjemahkan aliran data sensing tervalidasi menjadi keputusan operasional serta antarmuka publik melalui dasbor CitySensing dan kerangka Urban Digital Triplets.",
     },
     points: {
+      en: [
+        "UEQ-based user experience validation for the CitySensing urban environmental dashboard.",
+        "Strategic positioning of digital media within the Urban Digital Triplets framework.",
+        "Cross-domain scalability spanning Smart Cities, Smart Environments, and Smart Energy.",
+      ],
       id: [
         "Evaluasi pengalaman pengguna (UEQ) pada dasbor lingkungan perkotaan CitySensing.",
         "Integrasi peran media digital dalam kerangka Urban Digital Triplets.",
         "Skalabilitas lintas domain: Smart City, Smart Environment, dan Smart Energy.",
-      ],
-      en: [
-        "UEQ-based user experience validation for the CitySensing urban dashboard.",
-        "Digital media positioning within the Urban Digital Triplets framework.",
-        "Scalable services across Smart City, Smart Environment, and Smart Energy.",
       ],
     },
     tags: ["Smart X", "CitySensing", "Urban Digital Triplets", "UEQ"],
@@ -266,23 +263,23 @@ export const ARCH_LAYERS = [
   {
     code: "LAYER 03 · TRUST & CRYPTOGRAPHIC PRIVACY",
     title: {
-      id: "Hybrid Privacy-Preserving Layer (HE-SMPC)",
       en: "Hybrid Privacy-Preserving Layer (HE-SMPC)",
+      id: "Hybrid Privacy-Preserving Layer (HE-SMPC)",
     },
     desc: {
+      en: "Safeguards the identities and spatial trajectories of vehicular sensor contributors by uniting Homomorphic Encryption (HE) with Secure Multi-Party Computation (SMPC).",
       id: "Melindungi identitas dan jejak spasial kontributor sensor kendaraan dengan memadukan Homomorphic Encryption (HE) dan Secure Multi-Party Computation (SMPC).",
-      en: "Protects spatial trajectories and identities of vehicular sensor contributors by combining Homomorphic Encryption (HE) with Secure Multi-Party Computation (SMPC).",
     },
     points: {
+      en: [
+        "Enables collaborative analytics directly over encrypted streams without exposing raw data.",
+        "Engineered for low cryptographic overhead suited to real-time vehicular sensing.",
+        "Backed by reproducible open code at @sandikala/adaptivesensor and Mendeley Data.",
+      ],
       id: [
         "Komputasi kolaboratif di atas data terenkripsi tanpa membocorkan data mentah.",
         "Dirancang dengan overhead ringan agar layak untuk vehicular sensing real-time.",
         "Kode eksperimen terbuka di @sandikala/adaptivesensor & dataset Mendeley.",
-      ],
-      en: [
-        "Collaborative encrypted computation without exposing raw contributor streams.",
-        "Low cryptographic overhead tuned for real-time vehicular sensing.",
-        "Open implementation at @sandikala/adaptivesensor and Mendeley Data.",
       ],
     },
     tags: ["HE-SMPC", "Privacy-Preserving", "Vehicular Security", "Open Code"],
@@ -292,23 +289,23 @@ export const ARCH_LAYERS = [
   {
     code: "LAYER 02 · INTELLIGENT ORCHESTRATION",
     title: {
-      id: "Adaptive Sensor Selection & AIoT Edge",
       en: "Adaptive Sensor Selection & AIoT Edge",
+      id: "Adaptive Sensor Selection & AIoT Edge",
     },
     desc: {
+      en: "Dynamically orchestrates sensor participation according to spatio-temporal demand, energy constraints, and signal utility—making city-scale sensing sustainable.",
       id: "Mengatur seleksi sensor secara dinamis berdasarkan kebutuhan spasial-temporal, efisiensi energi, dan kualitas sinyal sehingga jaringan penginderaan berkelanjutan.",
-      en: "Orchestrates dynamic sensor participation based on spatio-temporal demand, energy budgets, and signal utility for sustainable sensing.",
     },
     points: {
+      en: [
+        "Adaptive selection policies curb redundant transmissions and reduce energy drain.",
+        "Computational optimization leveraging Machine Learning, Fuzzy Logic, and PSO.",
+        "Epistemological grounding for Sensing as a Service in the era of artificial intelligence.",
+      ],
       id: [
         "Seleksi sensor adaptif mengurangi transmisi redundan & konsumsi daya.",
         "Optimasi komputasi berbasis Machine Learning, Fuzzy Logic, dan PSO.",
         "Landasan filsafat ilmu untuk Sensing as a Service di era AI.",
-      ],
-      en: [
-        "Adaptive sensor selection minimizing redundant packets and energy drain.",
-        "Computational intelligence via Machine Learning, Fuzzy Logic, and PSO.",
-        "Philosophy-of-science framing for Sensing as a Service in the Age of AI.",
       ],
     },
     tags: ["Adaptive Selection", "AIoT Edge", "Machine Learning", "Fuzzy + PSO"],
@@ -318,23 +315,23 @@ export const ARCH_LAYERS = [
   {
     code: "LAYER 01 · PHYSICAL & MOBILE SENSING",
     title: {
-      id: "Physical & Vehicular Sensing Fabric",
       en: "Physical & Vehicular Sensing Fabric",
+      id: "Physical & Vehicular Sensing Fabric",
     },
     desc: {
-      id: "Lapisan perangkat keras IoT hemat biaya, node sensor kendaraan, pemantauan kualitas udara kawasan industri, VTMS, serta otomasi PLC.",
-      en: "Low-cost IoT sensing hardware, mobile vehicular nodes, industrial air quality monitors, Visual Trash Monitoring prototypes, and PLC automation.",
+      en: "Low-cost IoT sensing hardware, mobile vehicular nodes, industrial air quality monitors, Visual Trash Monitoring prototypes, and PLC/SCADA automation.",
+      id: "Lapisan perangkat keras IoT hemat biaya, node sensor kendaraan, pemantauan kualitas udara kawasan industri, VTMS, serta otomasi PLC/SCADA.",
     },
     points: {
+      en: [
+        "Low-cost mobile air quality monitoring nodes engineered for industrial zones.",
+        "Real-time vehicular sensing integrated with city-scale IoT telemetry platforms.",
+        "Visual Trash Monitoring System (VTMS) and registered City Sensing Node software IP.",
+      ],
       id: [
         "Node pemantauan kualitas udara bergerak berbiaya rendah untuk area industri.",
         "Integrasi vehicular sensing real-time menuju platform IoT kota cerdas.",
         "Prototipe Visual Trash Monitoring System (VTMS) & modul City Sensing Node ber-HKI.",
-      ],
-      en: [
-        "Low-cost mobile air quality monitoring hardware for factory zones.",
-        "Real-time vehicular sensing integrated with smart city IoT platforms.",
-        "Visual Trash Monitoring System (VTMS) & copyrighted City Sensing Node.",
       ],
     },
     tags: ["IoT Hardware", "Vehicular Nodes", "Air Quality", "VTMS / PLC"],
@@ -343,7 +340,7 @@ export const ARCH_LAYERS = [
   },
 ];
 
-// Seluruh publikasi, urutan penulis, venue, dan DOI tervalidasi penuh dari OpenAlex & SINTA (Des 2026)
+// All 15 publications, authorship order, venues, and DOIs validated against OpenAlex & SINTA
 export const PUBLICATIONS = [
   {
     id: "icte-2026",
@@ -511,14 +508,14 @@ export const PUBLICATIONS = [
     id: "hki-citysensing",
     year: 2025,
     category: "ip",
-    badge: "HKI · Hak Cipta",
+    badge: "Registered Software IP",
     badgeTone: "amber",
-    title: "Program Aplikasi Modul City Sensing Node & Sistem Monitoring Produksi Pulp Daur Ulang Berbasis Digital Skala IKM",
-    authors: "Mindit Eriyadi dkk.",
-    venue: "Hak Kekayaan Intelektual (HKI) Terdaftar — SINTA Kemdiktisaintek ID 6788447",
+    title: "City Sensing Node Application Module & Digital Recycled-Pulp Production Monitoring System for SMEs",
+    authors: "Mindit Eriyadi et al.",
+    venue: "Registered Intellectual Property (HKI) — National Research Registry (SINTA ID 6788447)",
     doi: "https://sinta.kemdiktisaintek.go.id/authors/profile/6788447",
     citations: null,
-    ieee: 'M. Eriyadi et al., "Program Aplikasi Modul City Sensing Node," Registered Intellectual Property (HKI), SINTA ID 6788447.',
+    ieee: 'M. Eriyadi et al., "Program Aplikasi Modul City Sensing Node," Registered Intellectual Property (HKI), SINTA ID 6788447, 2025.',
     bibtex: `@misc{eriyadi2025hki,
   author = {Eriyadi, Mindit and others},
   title  = {Program Aplikasi Modul City Sensing Node},
@@ -530,11 +527,11 @@ export const PUBLICATIONS = [
     id: "padma-2025",
     year: 2025,
     category: "community",
-    badge: "Pengabdian · PADMA",
+    badge: "Community Impact · PADMA",
     badgeTone: "default",
     title: "Penerapan Teknologi Tepat Guna Permainan Berbasis Arkade untuk Meningkatkan Ketertarikan Siswa dalam Pembelajaran Bahasa Daerah di SMP Telkom",
     authors: "Ismail Abdulwahhab Ismail, Mindit Eriyadi, Muh. Fatih Akram Salim, Muhamad Fikri Haikal",
-    venue: "Jurnal PADMA (Pengabdian Dharma Masyarakat), Vol. 5, No. 1",
+    venue: "Jurnal PADMA (Community Engagement Journal), Vol. 5, No. 1",
     doi: "https://doi.org/10.56689/padma.v5i1.2072",
     citations: null,
     ieee: 'I. A. Ismail, M. Eriyadi, M. F. A. Salim, and M. F. Haikal, "Penerapan Teknologi Tepat Guna Permainan Berbasis Arkade untuk Meningkatkan Ketertarikan Siswa dalam Pembelajaran Bahasa Daerah di SMP Telkom," PADMA, vol. 5, no. 1, 2025, doi: 10.56689/padma.v5i1.2072.',
@@ -663,14 +660,14 @@ export const CORE_PROJECTS = [
     id: "adaptivesensor",
     badge: "Open Research Code",
     tone: "cyan",
-    cta: { id: "Buka Repo & Dataset →", en: "View Repo & Dataset →" },
+    cta: { en: "View Repo & Dataset →", id: "Buka Repo & Dataset →" },
     title: {
-      id: "USSenaaS: Adaptive Sensor Selection & HE-SMPC Privacy",
       en: "USSenaaS: Adaptive Sensor Selection & HE-SMPC Privacy",
+      id: "USSenaaS: Adaptive Sensor Selection & HE-SMPC Privacy",
     },
     desc: {
+      en: "Reference implementation of adaptive vehicular sensor selection with hybrid Homomorphic Encryption and SMPC privacy preservation for smart cities, backed by reproducible notebooks and Mendeley Data.",
       id: "Implementasi arsitektur seleksi sensor adaptif dan proteksi privasi hibrida (Homomorphic Encryption + SMPC) untuk vehicular sensing di kota cerdas, disertai notebook eksperimen & dataset Mendeley.",
-      en: "Reference implementation of adaptive vehicular sensor selection with hybrid HE-SMPC privacy preservation for smart cities, backed by reproducible notebooks and Mendeley Data.",
     },
     tags: ["#USSenaaS", "#HE-SMPC", "#ICT Express", "#Jupyter"],
     url: "https://github.com/sandikala/adaptivesensor",
@@ -678,33 +675,33 @@ export const CORE_PROJECTS = [
   },
   {
     id: "citysensing",
-    badge: "HKI Terdaftar · UEQ",
+    badge: "Registered IP · UEQ",
     tone: "emerald",
-    cta: { id: "Lihat Publikasi ICISS →", en: "View ICISS Paper →" },
+    cta: { en: "View ICISS Paper →", id: "Lihat Publikasi ICISS →" },
     title: {
-      id: "CitySensing: Urban Environmental Node & Dashboard",
       en: "CitySensing: Urban Environmental Node & Dashboard",
+      id: "CitySensing: Urban Environmental Node & Dashboard",
     },
     desc: {
-      id: "Ekosistem modul perangkat lunak City Sensing Node (ber-HKI) dan dasbor pemantauan lingkungan urban yang dievaluasi melalui User Experience Questionnaire (UEQ) dan kerangka Urban Digital Triplets.",
-      en: "Copyrighted City Sensing Node software suite paired with a UEQ-evaluated urban environmental dashboard positioned within the Urban Digital Triplets paradigm.",
+      en: "Registered City Sensing Node software suite paired with a UEQ-validated urban environmental dashboard positioned within the Urban Digital Triplets paradigm.",
+      id: "Ekosistem modul perangkat lunak City Sensing Node (ber-HKI) dan dasbor pemantauan lingkungan urban yang dievaluasi melalui User Experience Questionnaire (UEQ) dan Urban Digital Triplets.",
     },
-    tags: ["#CitySensing", "#DigitalTriplets", "#UEQ", "#HKI"],
+    tags: ["#CitySensing", "#DigitalTriplets", "#UEQ", "#RegisteredIP"],
     url: "https://doi.org/10.1109/iciss71466.2026.11715097",
     visual: "citysensing",
   },
   {
     id: "smartlight",
-    badge: "PUI-PT IS-IoT · Applied AIoT",
+    badge: "IS-IoT CoE · Applied AIoT",
     tone: "amber",
-    cta: { id: "Lihat Studi IAES IJ-AI →", en: "View IAES IJ-AI Study →" },
+    cta: { en: "View IAES IJ-AI Study →", id: "Lihat Studi IAES IJ-AI →" },
     title: {
-      id: "Visual Trash Monitoring (VTMS) & Smart Street Lighting",
       en: "Visual Trash Monitoring (VTMS) & Smart Street Lighting",
+      id: "Visual Trash Monitoring (VTMS) & Smart Street Lighting",
     },
     desc: {
+      en: "Applied urban smart-infrastructure prototypes spanning the Visual Trash Monitoring System (VTMS) and energy-efficient IoT street lighting optimized with Fuzzy Logic and PSO.",
       id: "Prototipe pemantauan sampah visual perkotaan (VTMS) serta optimasi efisiensi daya penerangan jalan umum pintar berbasis IoT, Fuzzy Logic, dan Particle Swarm Optimization sesuai SNI.",
-      en: "Applied urban smart infrastructure prototypes spanning the Visual Trash Monitoring System (VTMS) and energy-efficient IoT street lighting driven by Fuzzy Logic and PSO.",
     },
     tags: ["#FuzzyLogic", "#PSO", "#VTMS", "#SmartEnergy"],
     url: "https://doi.org/10.11591/ijai.v10.i3.pp528-535",
@@ -714,14 +711,14 @@ export const CORE_PROJECTS = [
     id: "airquality",
     badge: "Low-Cost IoT · Industrial",
     tone: "emerald",
-    cta: { id: "Lihat Publikasi IJEECS →", en: "View IJEECS Paper →" },
+    cta: { en: "View IJEECS Paper →", id: "Lihat Publikasi IJEECS →" },
     title: {
-      id: "Low-Cost Mobile Air Quality & Industrial Telemetry",
       en: "Low-Cost Mobile Air Quality & Industrial Telemetry",
+      id: "Low-Cost Mobile Air Quality & Industrial Telemetry",
     },
     desc: {
-      id: "Sistem monitoring kualitas udara bergerak berbiaya terjangkau untuk kawasan industri, dilengkapi rekam jejak sistem monitoring produksi skala IKM (HKI) dan otomatisasi berbasis PLC/SCADA.",
-      en: "Low-cost mobile IoT air quality sensing for industrial zones alongside copyrighted SME digital production monitoring and PLC/SCADA automation systems.",
+      en: "Low-cost mobile IoT air quality sensing for industrial zones alongside registered SME digital production monitoring and PLC/SCADA automation systems.",
+      id: "Sistem monitoring kualitas udara bergerak berbiaya terjangkau untuk kawasan industri, dilengkapi sistem monitoring produksi skala IKM ber-HKI dan otomatisasi berbasis PLC/SCADA.",
     },
     tags: ["#AirQuality", "#MobileIoT", "#PLC", "#SCADA"],
     url: "https://doi.org/10.11591/ijeecs.v32.i1.pp545-554",
@@ -732,66 +729,66 @@ export const CORE_PROJECTS = [
 export const LAB_PROJECTS = [
   {
     name: "simulasi_komputer",
-    title: { id: "Simulasi Merakit PC — TRM", en: "Interactive PC Assembly Simulator" },
+    title: { en: "Interactive PC Assembly Simulator", id: "Simulasi Merakit PC Interaktif" },
     lang: "JavaScript",
     desc: {
-      id: "Media praktikum web interaktif untuk simulasi perakitan perangkat keras komputer mahasiswa D4 TRM.",
-      en: "Interactive web lab for computer hardware assembly practice in D4 Multimedia Engineering Technology.",
+      en: "Interactive web laboratory for hands-on computer hardware architecture and assembly simulation.",
+      id: "Media praktikum web interaktif untuk simulasi perakitan dan arsitektur perangkat keras komputer.",
     },
     repoUrl: "https://github.com/sandikala/simulasi_komputer",
-    demoUrl: "https://sandikala.github.io/simulasi_komputer",
+    demoUrl: "https://sensing.web.id/simulasi_komputer",
   },
   {
     name: "meylab-ux",
-    title: { id: "MeyLab UX — PAM 2026", en: "MeyLab UX — PAM 2026" },
+    title: { en: "MeyLab UX — Interactive Systems Lab", id: "MeyLab UX — Laboratorium Sistem Interaktif" },
     lang: "HTML / UX Lab",
     desc: {
-      id: "Portal laboratorium UX dan Pengembangan Aplikasi Multimedia (PAM) untuk eksplorasi antarmuka interaktif.",
-      en: "UX laboratory portal supporting Multimedia Application Development (PAM 2026) coursework.",
+      en: "User experience and interactive application design portal supporting hands-on prototyping and evaluation.",
+      id: "Portal laboratorium pengalaman pengguna (UX) dan desain aplikasi interaktif untuk eksperimen antarmuka.",
     },
     repoUrl: "https://github.com/sandikala/meylab-ux",
-    demoUrl: "https://sandikala.github.io/meylab-ux",
+    demoUrl: "https://sensing.web.id/meylab-ux",
   },
   {
     name: "basisdata",
-    title: { id: "Portal Basis Data TRM", en: "Database Systems Portal" },
+    title: { en: "Database Systems Portal", id: "Portal Pembelajaran Basis Data" },
     lang: "HTML / SQL",
     desc: {
-      id: "Materi ajar, latihan perancangan skema relasional, dan modul praktikum Mata Kuliah Basis Data TRM.",
-      en: "Structured relational schema lessons and lab exercises for Database Systems coursework.",
+      en: "Structured relational schema design lessons, query labs, and interactive database exercises.",
+      id: "Materi ajar terstruktur, latihan perancangan skema relasional, dan modul praktikum basis data.",
     },
     repoUrl: "https://github.com/sandikala/basisdata",
-    demoUrl: "https://sandikala.github.io/basisdata",
+    demoUrl: "https://sensing.web.id/basisdata",
   },
   {
     name: "sisjarkom",
-    title: { id: "Sisjarkom TRM Basic", en: "Computer Networks Basics" },
+    title: { en: "Computer Networks Fundamentals", id: "Dasar Sistem Jaringan Komputer" },
     lang: "Networking Lab",
     desc: {
-      id: "Modul dasar Sistem Jaringan Komputer yang menjembatani konektivitas jaringan menuju ekosistem IoT.",
-      en: "Foundational computer networking lab modules bridging network architecture toward IoT.",
+      en: "Foundational computer networking lab modules bridging network protocols toward IoT deployments.",
+      id: "Modul dasar Sistem Jaringan Komputer yang menjembatani protokol jaringan menuju implementasi IoT.",
     },
     repoUrl: "https://github.com/sandikala/sisjarkom",
-    demoUrl: "https://sandikala.github.io/sisjarkom",
+    demoUrl: "https://sensing.web.id/sisjarkom",
   },
   {
     name: "sjktrm",
-    title: { id: "Praktikum SJK TRM", en: "SJK TRM Practical Portal" },
+    title: { en: "Network Systems Practical Courseware", id: "Praktikum Sistem Jaringan Komputer" },
     lang: "Web Courseware",
     desc: {
-      id: "Portal pendamping perkuliahan dan praktikum Sistem Jaringan Komputer program studi D4 TRM.",
-      en: "Companion practical guide for Computer Networking Systems (SJK) in D4 TRM.",
+      en: "Companion web courseware and laboratory exercises for applied computer networking systems.",
+      id: "Portal pendamping perkuliahan dan latihan praktikum Sistem Jaringan Komputer terapan.",
     },
     repoUrl: "https://github.com/sandikala/sjktrm",
-    demoUrl: "https://sandikala.github.io/sjktrm",
+    demoUrl: "https://sensing.web.id/sjktrm",
   },
   {
     name: "adaptivesensor",
-    title: { id: "USSenaaS HE-SMPC Code", en: "USSenaaS HE-SMPC Code" },
+    title: { en: "USSenaaS HE-SMPC Reference Code", id: "Kode Referensi USSenaaS HE-SMPC" },
     lang: "Jupyter Notebook",
     desc: {
-      id: "Kode simulasi seleksi sensor adaptif & enkripsi hibrida HE-SMPC untuk kota cerdas.",
-      en: "Simulation notebooks for adaptive sensor selection and hybrid HE-SMPC privacy.",
+      en: "Reproducible simulation notebooks for adaptive sensor selection and hybrid HE-SMPC privacy preservation.",
+      id: "Notebook simulasi reproduksibel untuk seleksi sensor adaptif & enkripsi hibrida HE-SMPC.",
     },
     repoUrl: "https://github.com/sandikala/adaptivesensor",
     demoUrl: "https://doi.org/10.17632/ypmwjsd9d7",
@@ -800,36 +797,59 @@ export const LAB_PROJECTS = [
 
 export const TIMELINE_CAREER = [
   {
-    period: "2023 — Sekarang",
-    periodEn: "2023 — Present",
+    period: "2021 — Sekarang",
+    periodEn: "2021 — Present",
     current: true,
-    role: { id: "Assistant Professor & Peneliti", en: "Assistant Professor & Researcher" },
-    org: "Universitas Telkom — D4 Teknologi Rekayasa Multimedia (FIT)",
+    role: {
+      en: "Assistant Professor & Researcher",
+      id: "Assistant Professor & Peneliti",
+    },
+    org: "Telkom University",
     desc: {
-      id: "Mengajar dan meneliti bidang Smart Systems, AIoT, Sistem Interaktif, Basis Data, dan Jaringan Komputer; aktif di PUI-PT Intelligent Sensing - IoT (IS-IoT).",
-      en: "Teaching and researching Smart Systems, AIoT, Interactive Systems, Databases, and Computer Networks; active researcher in PUI-PT Intelligent Sensing - IoT (IS-IoT).",
+      en: "Teaching and conducting research on machine learning models, low-cost IoT telemetry systems, smart systems, AIoT, interactive systems, databases, and computer networks; active researcher at the Intelligent Sensing – IoT (IS-IoT) Centre of Excellence.",
+      id: "Mengajar dan meneliti model pembelajaran mesin, sistem telemetri IoT berbiaya rendah, smart systems, AIoT, sistem interaktif, basis data, dan jaringan komputer; peneliti aktif di Intelligent Sensing – IoT (IS-IoT) Centre of Excellence.",
     },
   },
   {
-    period: "2022 — 2023",
-    periodEn: "2022 — 2023",
+    period: "2017 — 2018",
+    periodEn: "2017 — 2018",
     current: false,
-    role: { id: "Dosen & Peneliti Kolaboratif", en: "Lecturer & Collaborative Researcher" },
-    org: "STMIK Amikbandung & Universitas Teknologi Bandung",
+    role: {
+      en: "Expert Consultant",
+      id: "Konsultan Ahli (Expert Consultant)",
+    },
+    org: "UNDP Partnership for Market Readiness (PMR) Indonesia",
     desc: {
-      id: "Kolaborasi riset machine learning, klasifikasi kinerja, dan pengembangan sistem monitoring IoT berbiaya rendah.",
-      en: "Applied research collaboration on machine learning models and low-cost IoT telemetry systems.",
+      en: "Supported the Government of Indonesia in establishing market-based instruments for greenhouse gas (GHG) emissions reduction, enabling cost-effective mitigation across power generation and energy-intensive industries through GHG emissions profiling, Monitoring–Reporting–Verification (MRV) systems, and market-instrument framework piloting.",
+      id: "Mendukung Pemerintah Indonesia merancang instrumen berbasis pasar untuk penurunan emisi gas rumah kaca (GRK) yang efektif biaya pada sektor ketenagalistrikan dan industri padat energi, melalui penyusunan profil emisi GRK, pengembangan sistem Monitoring–Reporting–Verification (MRV), serta uji coba kerangka instrumen pasar.",
     },
   },
   {
-    period: "2015 — 2022",
-    periodEn: "2015 — 2022",
+    period: "2016 — 2021",
+    periodEn: "2016 — 2021",
     current: false,
-    role: { id: "Assistant Professor (sejak 2016) & Dosen", en: "Assistant Professor (since 2016) & Lecturer" },
-    org: "Politeknik Enjinering Indorama",
+    role: {
+      en: "ICT Expert Team",
+      id: "Tim Ahli TIK (ICT Expert Team)",
+    },
+    org: "Digital Transformation Program — Ministry of Education, Culture, and Higher Education",
     desc: {
-      id: "Riset dan praktikum otomatisasi industri (PLC & Raspberry Pi SCADA), optimasi penerangan jalan pintar (Fuzzy Logic & PSO), serta sistem mekatronika cerdas.",
-      en: "Led teaching and applied research in PLC/SCADA industrial automation, smart street lighting optimization (Fuzzy Logic & PSO), and intelligent mechatronics.",
+      en: "Formulated and executed applied digital transformation strategies and ICT implementation roadmaps across the national education sector.",
+      id: "Merumuskan dan mengimplementasikan strategi transformasi digital terapan serta peta jalan TIK pada sektor pendidikan nasional.",
+    },
+  },
+  {
+    period: "2011 — 2021",
+    periodEn: "2011 — 2021",
+    current: false,
+    role: {
+      en: "Lecturer",
+      id: "Dosen",
+    },
+    org: "",
+    desc: {
+      en: "Led teaching and applied research in industrial automation, smart street lighting systems and optimization (Fuzzy Logic and Particle Swarm Optimization), and intelligent interactive sensing.",
+      id: "Memimpin pengajaran dan riset terapan di bidang otomatisasi industri, sistem penerangan jalan pintar beserta optimasinya (Fuzzy Logic & Particle Swarm Optimization), serta penginderaan interaktif cerdas.",
     },
   },
 ];
@@ -840,35 +860,41 @@ export const TIMELINE_EDU = [
     periodEn: "2022 — 2026",
     current: false,
     role: {
-      id: "Doktor (Dr. / Ph.D.) — Teknik Elektro & Informatika",
       en: "Doctor of Philosophy (Ph.D. / Dr.) — Electrical Engineering & Informatics",
+      id: "Doktor (Dr. / Ph.D.) — Teknik Elektro & Informatika",
     },
-    org: "Sekolah Teknik Elektro dan Informatika (STEI), Institut Teknologi Bandung (ITB)",
+    org: "School of Electrical Engineering and Informatics (STEI), Institut Teknologi Bandung (ITB)",
     desc: {
-      id: "Riset doktoral pada Unified & Sustainable Sensing as a Service (USSenaaS), Adaptive Vehicular Sensing, dan privasi hibrida HE-SMPC untuk Smart X (Promotor: Prof. Dr. Ir. Suhono Harso Supangkat, M.Eng. & Dr. Fadhil Hidayat, S.Kom., M.T.).",
-      en: "Doctoral research on Unified & Sustainable Sensing as a Service (USSenaaS), adaptive vehicular sensing, and hybrid HE-SMPC privacy for Smart X (Advisors: Prof. Suhono Harso Supangkat & Dr. Fadhil Hidayat).",
+      en: "Doctoral research on Unified & Sustainable Sensing as a Service (USSenaaS), adaptive vehicular sensing, and hybrid HE-SMPC privacy preservation for Smart X ecosystems (Advisors: Prof. Suhono Harso Supangkat & Dr. Fadhil Hidayat).",
+      id: "Riset doktoral pada Unified & Sustainable Sensing as a Service (USSenaaS), adaptive vehicular sensing, dan privasi hibrida HE-SMPC untuk Smart X (Promotor: Prof. Dr. Ir. Suhono Harso Supangkat, M.Eng. & Dr. Fadhil Hidayat, S.Kom., M.T.).",
     },
   },
   {
     period: "2013",
     periodEn: "2013",
     current: false,
-    role: { id: "Magister Teknik (M.T. / M.Sc.) — Teknik Elektro", en: "M.Sc. / M.T. in Electrical Engineering" },
+    role: {
+      en: "Master of Engineering (M.T. / M.Sc.) — Electrical Engineering",
+      id: "Magister Teknik (M.T. / M.Sc.) — Teknik Elektro",
+    },
     org: "Institut Teknologi Bandung (ITB)",
     desc: {
+      en: "Specialized in control systems, intelligent computation, optimization algorithms, and electrical engineering.",
       id: "Pendalaman sistem kendali, komputasi cerdas, optimasi, dan rekayasa teknik elektro.",
-      en: "Focused on intelligent computation, control systems, optimization, and electrical engineering.",
     },
   },
   {
     period: "2010",
     periodEn: "2010",
     current: false,
-    role: { id: "Sarjana Pendidikan (S.Pd. / B.Ed.) — Pendidikan Teknik Elektro", en: "B.Ed. in Electrical Engineering Education" },
+    role: {
+      en: "Bachelor of Education (S.Pd. / B.Ed.) — Electrical Engineering Education",
+      id: "Sarjana Pendidikan (S.Pd. / B.Ed.) — Pendidikan Teknik Elektro",
+    },
     org: "Universitas Pendidikan Indonesia (UPI), Bandung",
     desc: {
-      id: "Fondasi teknik elektro dan pedagogi rekayasa vokasi.",
-      en: "Foundation in electrical engineering and vocational technology education.",
+      en: "Foundational training in electrical engineering principles and engineering pedagogy.",
+      id: "Fondasi teknik elektro dan pedagogi pendidikan teknologi.",
     },
   },
 ];

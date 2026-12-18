@@ -14,7 +14,7 @@ import {
    Global State
    ========================================================================== */
 const state = {
-  lang: localStorage.getItem("sensing-lang") || "id",
+  lang: localStorage.getItem("sensing-lang-v2") || "en",
   scene: "citysensing",
   palette: "emerald",
   sizeMode: "fine",
@@ -957,9 +957,9 @@ function renderTimelines() {
       <li class="timeline-item ${item.current ? "current" : ""}">
         <span class="timeline-dot" aria-hidden="true"></span>
         <span class="timeline-period">${escapeHtml(lang === "en" ? item.periodEn : item.period)}</span>
-        <h4>${escapeHtml(item.role[lang] || item.role.id)}</h4>
-        <p class="timeline-org">${escapeHtml(item.org)}</p>
-        <p class="timeline-desc">${escapeHtml(item.desc[lang] || item.desc.id)}</p>
+        <h4>${escapeHtml(item.role[lang] || item.role.en)}</h4>
+        ${item.org ? `<p class="timeline-org">${escapeHtml(item.org)}</p>` : ""}
+        <p class="timeline-desc">${escapeHtml(item.desc[lang] || item.desc.en)}</p>
       </li>`
       )
       .join("");
@@ -971,14 +971,14 @@ function renderTimelines() {
 }
 
 /* ==========================================================================
-   Language Switcher (Full Bilingual Sync)
+   Language Switcher (Full Bilingual Sync — Default English)
    ========================================================================== */
 function applyLanguage(lang) {
   state.lang = lang;
-  localStorage.setItem("sensing-lang", lang);
+  localStorage.setItem("sensing-lang-v2", lang);
   document.documentElement.lang = lang;
 
-  const dict = I18N[lang] || I18N.id;
+  const dict = I18N[lang] || I18N.en;
   $$("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
     if (dict[key] !== undefined) el.innerHTML = dict[key];
@@ -1159,16 +1159,19 @@ function initInteractions() {
   });
 
   const buildDraft = () => {
-    const topic = $("#inq-topic").value.trim() || "Kolaborasi sensing.web.id";
+    const topic = $("#inq-topic").value.trim() || "sensing.web.id Collaboration";
     const name = $("#inq-name").value.trim();
     const org = $("#inq-org").value.trim();
     const msg = $("#inq-message").value.trim();
     const greeting =
       state.lang === "en" ? "Dear Dr. Mindit Eriyadi," : "Yth. Dr. Mindit Eriyadi,";
+    const signOff = state.lang === "en" ? "Best regards," : "Salam hormat,";
+    const placeholderMsg =
+      state.lang === "en" ? "(Write your message here)" : "(Tuliskan pesan Anda)";
     const sender = org ? `${name || "-"} (${org})` : name || "-";
     return {
       subject: `[sensing.web.id] ${topic}`,
-      body: `${greeting}\n\n${msg || "(Tuliskan pesan Anda)"}\n\nSalam hormat,\n${sender}\n\n— sensing.web.id`,
+      body: `${greeting}\n\n${msg || placeholderMsg}\n\n${signOff}\n${sender}\n\n— sensing.web.id`,
     };
   };
 
@@ -1213,7 +1216,7 @@ function initInteractions() {
       { label: en ? "Go to Core Science & Open Lab" : "Ke Karya & Portal TRM", sub: "#portfolio", run: () => (location.hash = "#portfolio") },
       { label: en ? "Go to CV & Academic Journey" : "Ke CV & Rekam Jejak", sub: "#cv", run: () => (location.hash = "#cv") },
       { label: en ? "Go to Connect & Collaborate" : "Ke Kolaborasi & Kontak", sub: "#contact", run: () => (location.hash = "#contact") },
-      { label: en ? "Copy Official Email" : "Salin Email Resmi", sub: PROFILE.email, run: () => copyText(PROFILE.email, `Disalin: ${PROFILE.email}`) },
+      { label: en ? "Copy Official Email" : "Salin Email Resmi", sub: PROFILE.email, run: () => copyText(PROFILE.email, en ? `Copied: ${PROFILE.email}` : `Disalin: ${PROFILE.email}`) },
       { label: en ? "Switch Language (ID / EN)" : "Ganti Bahasa (ID / EN)", sub: state.lang === "id" ? "English" : "Indonesia", run: () => applyLanguage(state.lang === "id" ? "en" : "id") },
       { label: en ? "Print CV / Export PDF" : "Cetak CV / Ekspor PDF", sub: "Print", run: () => window.print() },
       ...PUBLICATIONS.slice(0, 5).map((p) => ({
