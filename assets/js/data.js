@@ -42,7 +42,7 @@ export const I18N = {
       "Assistant Professor &amp; Researcher at Telkom University and active member of the Intelligent Sensing – IoT (IS-IoT) Centre of Excellence. Ph.D., STEI ITB. Motto: <em>“Keep Foolish, Keep Hungry”</em>.",
     "about.sintaSub": "SINTA Score ~913 →",
     "about.p1":
-      "I am <strong>Dr. Mindit Eriyadi</strong>, an <strong>Assistant Professor and Researcher at Telkom University</strong>, Bandung, Indonesia, and an active researcher at the <strong>Intelligent Sensing – IoT (IS-IoT) Centre of Excellence</strong>. I earned my Doctorate (Ph.D.) in Electrical Engineering and Informatics from the <strong>School of Electrical Engineering and Informatics (STEI), Institut Teknologi Bandung (ITB)</strong>, following my Master of Engineering (M.T.) in Electrical Engineering from ITB and Bachelor of Education (S.Pd.) in Electrical Engineering Education from Universitas Pendidikan Indonesia (UPI).",
+      "I am <strong>Dr. Mindit Eriyadi</strong>, an <strong>Assistant Professor and Researcher at Telkom University</strong>, Bandung, Indonesia, and an active researcher at the <strong>Intelligent Sensing – IoT (IS-IoT) Centre of Excellence</strong>. I earned my Doctorate (Dr.) in Electrical Engineering and Informatics from the <strong>School of Electrical Engineering and Informatics (STEI), Institut Teknologi Bandung (ITB)</strong>, ",
     "about.p2":
       "My research sits at the intersection of <em>Intelligent Sensing</em>, <em>AIoT</em>, machine learning, and sustainable smart cities. Collaborating across ITB and Telkom University, I introduced <a href=\"#research\" class=\"link-emerald\">USSenaaS</a> (<em>IEEE Access</em> Vol. 13, 2025), architected <a href=\"#portfolio\" class=\"link-cyan\">Adaptive Vehicular Sensing &amp; HE-SMPC</a> (<em>ICT Express</em>, 2026) for privacy-preserving urban telemetry, and evaluated the <a href=\"#portfolio\" class=\"link-emerald\">CitySensing</a> environmental dashboard through UX studies (<em>IEEE ICISS</em>, 2026).",
     "about.p3":
@@ -884,17 +884,17 @@ export const TIMELINE_EDU = [
     },
   },
   {
-    period: "2025",
-    periodEn: "2025",
+    period: "2017",
+    periodEn: "2017",
     current: false,
     role: {
-      en: "Research Exchange — Computer Science",
-      id: "Research Exchange — Computer Science",
+      en: "Profesional Education",
+      id: "Profesional Education",
     },
-    org: "Nanyang Technological University (NTU) Singapore",
+    org: "Southern Alberta Institute of Technology (SAIT) Canada",
     desc: {
-      en: "Specialized in AI Safety, Digital Trust and Smart System",
-      id: "Specialized in AI Safety, Digital Trust and Smart System",
+      en: "Electrical Engineering Technology",
+      id: "Electrical Engineering Technology",
     },
   },
 ];
