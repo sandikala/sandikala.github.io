@@ -1,0 +1,2525 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RubrikAudit AI — Evaluasi Kepatuhan Dokumen B2B</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #F7F6F2;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EFEDE6;
+      --border-hairline: #E2DFD7;
+      --border-frame: rgba(15, 23, 42, 0.09);
+      --border-control: rgba(15, 23, 42, 0.16);
+      --text-primary: #161618;
+      --text-secondary: #4A4A52;
+      --text-meta: #64646E;
+      --accent: #1F4E3D;
+      --accent-hover: #173B2E;
+      --accent-active: #112E24;
+      --accent-soft: #EBF2EF;
+      --sem-ok-fg: #166534;
+      --sem-ok-bg: #E8F5EC;
+      --sem-warn-fg: #8A4B08;
+      --sem-warn-bg: #FBF2E1;
+      --sem-bad-fg: #9B1C1C;
+      --sem-bad-bg: #FCEAEA;
+      --radius-badge: 4px;
+      --radius-control: 6px;
+      --radius-panel: 10px;
+      --radius-dot: 9999px;
+      --shadow-float: 0 8px 24px -8px rgba(0, 0, 0, 0.12);
+      --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --topbar-h: 60px;
+      --space-section: 36px;
+      --ease-ui: 140ms ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--topbar-h) + 20px);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--topbar-h);
+      background: var(--bg-canvas);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      display: block;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-meta);
+      letter-spacing: 0.02em;
+      margin-left: -4px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: stretch;
+      height: 100%;
+      gap: 24px;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: color var(--ease-ui);
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-link.is-active {
+      color: var(--text-primary);
+    }
+
+    .nav-link.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .nav-text-btn {
+      background: transparent;
+      border: none;
+      padding: 4px 2px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: color var(--ease-ui);
+      white-space: nowrap;
+    }
+
+    .nav-text-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-primary-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-control);
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background var(--ease-ui), transform var(--ease-ui);
+    }
+
+    .nav-primary-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .nav-primary-btn:active {
+      background: var(--accent-active);
+      transform: translateY(0.5px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--border-control);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background var(--ease-ui);
+    }
+
+    .mobile-menu-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: calc(var(--topbar-h) + 8px);
+      left: 16px;
+      right: 16px;
+      z-index: 50;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-frame);
+      border-radius: var(--radius-panel);
+      box-shadow: var(--shadow-float);
+      padding: 8px;
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-drawer a,
+    .mobile-drawer button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-control);
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      text-align: left;
+      cursor: pointer;
+      transition: background var(--ease-ui);
+    }
+
+    .mobile-drawer a:hover,
+    .mobile-drawer button:hover {
+      background: var(--bg-subtle);
+    }
+
+    .mobile-drawer-divider {
+      height: 1px;
+      background: var(--border-hairline);
+      margin: 6px 4px;
+    }
+
+    /* Page Layout */
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .page-header {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 2.6vw, 2.15rem);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+    }
+
+    .page-lead {
+      margin: 10px 0 0;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 62ch;
+    }
+
+    .header-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-meta);
+      white-space: nowrap;
+    }
+
+    /* Asymmetric Editorial Grid */
+    .audit-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.85fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    /* Single-Layer Framed Surface */
+    .surface-frame {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-frame);
+      border-radius: var(--radius-panel);
+    }
+
+    .form-surface {
+      padding: 24px;
+    }
+
+    .section-heading {
+      margin: 0 0 18px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .label-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .label-bar label {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .inline-action-link {
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--accent);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color var(--ease-ui);
+    }
+
+    .inline-action-link:hover {
+      color: var(--accent-hover);
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    select {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-control);
+      border-radius: var(--radius-control);
+      transition: border-color var(--ease-ui), background var(--ease-ui);
+    }
+
+    input[type="text"]:hover,
+    input[type="password"]:hover,
+    input[type="number"]:hover,
+    select:hover {
+      border-color: rgba(15, 23, 42, 0.3);
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    input[type="number"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .field-caption {
+      margin-top: 6px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text-meta);
+    }
+
+    /* Rubric Builder Section (Hairline Separated — Zero Nested Card Soup) */
+    .rubric-editor {
+      display: none;
+      margin-bottom: 20px;
+      padding: 18px 0;
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .rubric-editor.is-open {
+      display: block;
+    }
+
+    .rubric-editor-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .rubric-editor-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .rubric-editor-sub {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--text-meta);
+    }
+
+    .rubric-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 10px;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-control);
+      border-radius: var(--radius-control);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background var(--ease-ui), border-color var(--ease-ui);
+    }
+
+    .btn-sm:hover {
+      background: var(--bg-subtle);
+      border-color: rgba(15, 23, 42, 0.28);
+    }
+
+    .rubric-table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .rubric-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+    }
+
+    .rubric-table th {
+      text-align: left;
+      padding: 9px 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-meta);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .rubric-table td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: middle;
+    }
+
+    .rubric-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .rubric-table input[type="text"],
+    .rubric-table input[type="number"] {
+      height: 34px;
+      padding: 0 8px;
+      font-size: 13px;
+      border-radius: var(--radius-badge);
+    }
+
+    .rubric-table input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .rubric-footer {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .weight-meter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .weight-meter.is-exact {
+      color: var(--sem-ok-fg);
+    }
+
+    .weight-meter.is-warn {
+      color: var(--sem-warn-fg);
+    }
+
+    /* Dropzone: Tonal Control Surface */
+    .dropzone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 22px 16px;
+      background: var(--bg-canvas);
+      border: 1px dashed var(--border-control);
+      border-radius: var(--radius-control);
+      text-align: center;
+      cursor: pointer;
+      transition: background var(--ease-ui), border-color var(--ease-ui);
+    }
+
+    .dropzone:hover,
+    .dropzone.is-drag {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .dropzone-icon {
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+
+    .dropzone-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .dropzone-title span {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .dropzone-sub {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-meta);
+    }
+
+    /* File List: Hairline Rows */
+    .file-stack {
+      margin-top: 12px;
+    }
+
+    .file-empty {
+      padding: 10px 0 2px;
+      font-size: 13px;
+      color: var(--text-meta);
+    }
+
+    .file-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 4px;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 13.5px;
+      transition: background var(--ease-ui);
+    }
+
+    .file-row:first-child {
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .file-row:hover {
+      background: var(--bg-subtle);
+    }
+
+    .file-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .file-meta svg {
+      color: var(--text-meta);
+      flex-shrink: 0;
+    }
+
+    .file-name {
+      font-weight: 500;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .file-size {
+      color: var(--text-meta);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .btn-link-danger {
+      background: transparent;
+      border: none;
+      padding: 4px 6px;
+      border-radius: var(--radius-control);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-meta);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: color var(--ease-ui), background var(--ease-ui);
+    }
+
+    .btn-link-danger:hover {
+      color: var(--sem-bad-fg);
+      background: var(--sem-bad-bg);
+    }
+
+    /* Sync Checkbox & Connection Details */
+    .form-divider-row {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .check-inline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .check-inline input {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-inline label {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    details.conn-section {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    details.conn-section summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      list-style: none;
+      transition: color var(--ease-ui);
+    }
+
+    details.conn-section summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.conn-section summary:hover {
+      color: var(--text-primary);
+    }
+
+    details.conn-section[open] summary svg {
+      transform: rotate(90deg);
+    }
+
+    details.conn-section summary svg {
+      transition: transform var(--ease-ui);
+      color: var(--text-meta);
+    }
+
+    .conn-fields {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    /* Submit Bar */
+    .submit-bar {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 18px;
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-control);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background var(--ease-ui), transform var(--ease-ui);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      background: var(--accent-active);
+      transform: translateY(0.5px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .progress-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .progress-bar {
+      margin-top: 6px;
+      height: 3px;
+      background: var(--border-hairline);
+      border-radius: var(--radius-badge);
+      overflow: hidden;
+      display: none;
+    }
+
+    .progress-bar.active {
+      display: block;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 35%;
+      background: var(--accent);
+      transition: width 420ms ease;
+    }
+
+    /* Editorial Sidebar */
+    .guide-column {
+      padding-top: 4px;
+    }
+
+    .guide-title {
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .guide-steps {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: step;
+    }
+
+    .guide-steps li {
+      position: relative;
+      counter-increment: step;
+      padding: 12px 0 12px 30px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .guide-steps li::before {
+      content: "0" counter(step);
+      position: absolute;
+      left: 0;
+      top: 13px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-meta);
+    }
+
+    .guide-steps strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .spec-list {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 6px 0;
+      font-size: 12.5px;
+    }
+
+    .spec-row span:first-child {
+      color: var(--text-meta);
+    }
+
+    .spec-row span:last-child {
+      color: var(--text-primary);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    /* Error Alert */
+    .alert-err {
+      display: none;
+      margin-top: 24px;
+      padding: 14px 16px;
+      background: var(--sem-bad-bg);
+      border: 1px solid rgba(155, 28, 28, 0.22);
+      border-radius: var(--radius-panel);
+      color: var(--sem-bad-fg);
+      font-size: 13.5px;
+      white-space: pre-wrap;
+    }
+
+    /* Results Area */
+    .results-section {
+      display: none;
+      margin-top: 44px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .report-block {
+      margin-bottom: var(--space-section);
+    }
+
+    .report-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .report-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    .report-id {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-meta);
+      margin-left: 8px;
+    }
+
+    .report-sub {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--text-meta);
+    }
+
+    .report-sub strong {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .toolbar-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-control);
+      border-radius: var(--radius-control);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background var(--ease-ui), border-color var(--ease-ui), transform var(--ease-ui);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+      border-color: rgba(15, 23, 42, 0.28);
+    }
+
+    .btn-outline:active {
+      transform: translateY(0.5px);
+    }
+
+    /* Editorial Metrics Strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: 20px;
+    }
+
+    .metric-cell {
+      padding: 16px 20px 16px 0;
+      border-right: 1px solid var(--border-hairline);
+    }
+
+    .metric-cell + .metric-cell {
+      padding-left: 20px;
+    }
+
+    .metric-cell:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .metric-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-meta);
+    }
+
+    .metric-num {
+      margin-top: 4px;
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .metric-verdict {
+      margin-top: 6px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text-primary);
+    }
+
+    .exec-summary {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 66ch;
+    }
+
+    /* Badges: Strict 4px Radius */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 8px;
+      border-radius: var(--radius-badge);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.5;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: var(--radius-dot);
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    .badge-ok { background: var(--sem-ok-bg); color: var(--sem-ok-fg); }
+    .badge-warn { background: var(--sem-warn-bg); color: var(--sem-warn-fg); }
+    .badge-bad { background: var(--sem-bad-bg); color: var(--sem-bad-fg); }
+    .badge-neutral { background: var(--bg-subtle); color: var(--text-secondary); }
+
+    .sheet-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      transition: color var(--ease-ui);
+    }
+
+    .sheet-link:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Section Header Bar */
+    .block-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .block-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .block-subtitle {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--text-meta);
+    }
+
+    /* Action Plan Rows inside Single Surface Frame */
+    .ledger-row {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-hairline);
+      transition: background var(--ease-ui);
+    }
+
+    .ledger-row:last-child {
+      border-bottom: none;
+    }
+
+    .ledger-row:hover {
+      background: var(--bg-subtle);
+    }
+
+    .action-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .action-id-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .action-code {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .action-cat {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .action-gap {
+      margin: 0 0 4px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      max-width: 68ch;
+    }
+
+    .action-rec {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-primary);
+      max-width: 68ch;
+    }
+
+    /* Table inside Single Surface Frame */
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 12px 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-meta);
+      border-bottom: 1px solid var(--border-hairline);
+      white-space: nowrap;
+    }
+
+    thead th.num-col,
+    tbody td.num-col {
+      text-align: right;
+    }
+
+    tbody td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--bg-subtle);
+    }
+
+    /* Filter Underline Tabs */
+    .tabs {
+      display: flex;
+      gap: 20px;
+      border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      padding: 8px 2px 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-meta);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color var(--ease-ui);
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .tab-btn.is-active {
+      color: var(--text-primary);
+    }
+
+    .tab-btn.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .tab-count {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-meta);
+      margin-left: 4px;
+    }
+
+    /* Findings Ledger Rows */
+    .finding-row {
+      padding: 20px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .finding-row:last-child {
+      border-bottom: none;
+    }
+
+    .finding-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .finding-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--text-meta);
+    }
+
+    .finding-crit {
+      margin: 0 0 14px;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--text-primary);
+      max-width: 68ch;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 28px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .detail-k {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-meta);
+      margin-bottom: 3px;
+    }
+
+    .detail-v {
+      display: block;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    /* Empty States */
+    .empty-state {
+      padding: 28px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .empty-state svg {
+      color: var(--text-meta);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .empty-state strong {
+      display: block;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    /* Responsive Breakpoints (360px - 1440px) */
+    @media (max-width: 960px) {
+      .audit-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .metrics-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .metric-cell {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .metric-cell:nth-child(odd) {
+        padding-left: 0;
+      }
+
+      .metric-cell:nth-child(even) {
+        border-right: none;
+        padding-right: 0;
+      }
+
+      .metric-cell:nth-last-child(-n+2) {
+        border-bottom: none;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .topbar-inner {
+        padding: 0 16px;
+      }
+
+      .nav-links,
+      .topbar-actions {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .page {
+        padding: 24px 16px 64px;
+      }
+
+      .form-surface {
+        padding: 18px 16px;
+      }
+
+      .field-grid,
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ledger-row,
+      .finding-row {
+        padding: 16px;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .metrics-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .metric-cell,
+      .metric-cell + .metric-cell,
+      .metric-cell:nth-child(odd),
+      .metric-cell:nth-child(even) {
+        padding: 12px 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .metric-cell:last-child {
+        border-bottom: none;
+      }
+
+      .submit-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn-primary {
+        width: 100%;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+      }
+      .topbar,
+      .mobile-drawer,
+      .audit-grid,
+      .toolbar-btns,
+      .tabs,
+      .header-meta {
+        display: none !important;
+      }
+      .page {
+        padding: 0;
+      }
+      .results-section {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: none;
+      }
+      .surface-frame {
+        border-color: #D4D4D8;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#sec-audit" class="brand">
+        <svg class="brand-mark" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="15" height="15" rx="2"></rect>
+          <line x1="7.5" y1="2.5" x2="7.5" y2="17.5"></line>
+          <line x1="10.5" y1="8" x2="14.5" y2="8"></line>
+        </svg>
+        <span>RubrikAudit</span>
+        <span class="brand-tag">B2B</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#sec-audit" class="nav-link is-active" data-nav="sec-audit">Audit</a>
+        <a href="#sec-summary" class="nav-link" data-nav="sec-summary">Ringkasan</a>
+        <a href="#sec-actions" class="nav-link" data-nav="sec-actions">Revisi</a>
+        <a href="#sec-findings" class="nav-link" data-nav="sec-findings">Rincian</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" id="openSettingsBtn" class="nav-text-btn">Pengaturan</button>
+        <a href="#sec-audit" id="focusUploadBtn" class="nav-primary-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 15V3"></path>
+            <path d="M7 8l5-5 5 5"></path>
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          </svg>
+          <span>Unggah Berkas</span>
+        </a>
+      </div>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobileDrawer" class="mobile-drawer" role="dialog" aria-label="Menu navigasi">
+    <a href="#sec-audit" data-drawer-link>Audit</a>
+    <a href="#sec-summary" data-drawer-link>Ringkasan</a>
+    <a href="#sec-actions" data-drawer-link>Revisi</a>
+    <a href="#sec-findings" data-drawer-link>Rincian</a>
+    <div class="mobile-drawer-divider"></div>
+    <button type="button" id="mobileRubricBtn">Sesuaikan Rubrik</button>
+    <button type="button" id="mobileSettingsBtn">Pengaturan Koneksi</button>
+  </div>
+
+  <main class="page">
+    <header class="page-header" id="sec-audit">
+      <div>
+        <div class="kicker">Compliance &amp; Tender Desk</div>
+        <h1>Evaluasi Kepatuhan Dokumen B2B</h1>
+        <p class="page-lead">Periksa kelengkapan berkas vendor terhadap rubrik pengadaan, hitung skor kelayakan secara terukur, dan catat daftar revisi ke Google Sheets.</p>
+      </div>
+      <div class="header-meta">Hasil_Audit / Daftar_Revisi</div>
+    </header>
+
+    <div class="audit-grid">
+      <form id="auditForm" class="surface-frame form-surface">
+        <h2 class="section-heading">Parameter &amp; Lampiran Audit</h2>
+
+        <div class="field-grid">
+          <div>
+            <label for="clientName">Nama Vendor / Klien</label>
+            <input id="clientName" type="text" value="PT Nusantara Maju Sejahtera" placeholder="Nama perusahaan atau peserta tender" required />
+          </div>
+          <div>
+            <div class="label-bar">
+              <label for="presetSelect">Rubrik Penilaian</label>
+              <button type="button" id="toggleRubricBtn" class="inline-action-link">Sesuaikan Kriteria</button>
+            </div>
+            <select id="presetSelect">
+              <option value="tender_b2b" selected>Tender Pengadaan B2B (tender_b2b)</option>
+              <option value="__custom__">Rubrik Kustom (Disesuaikan)</option>
+            </select>
+            <div id="presetHint" class="field-caption">Legalitas, perpajakan, teknis, pengalaman proyek, dan penawaran komersial.</div>
+          </div>
+        </div>
+
+        <div id="rubricEditor" class="rubric-editor" aria-label="Editor kriteria rubrik">
+          <div class="rubric-editor-top">
+            <div>
+              <h3 class="rubric-editor-title">Standar Kriteria Rubrik</h3>
+              <p class="rubric-editor-sub">Ubah bobot, syarat wajib, atau tambah kriteria baru sesuai kebutuhan audit.</p>
+            </div>
+            <div class="rubric-tools">
+              <button type="button" id="clonePresetBtn" class="btn-sm">Salin dari Preset</button>
+              <button type="button" id="importRubricBtn" class="btn-sm">Impor JSON</button>
+              <button type="button" id="exportRubricBtn" class="btn-sm">Ekspor JSON</button>
+              <input id="importRubricFile" type="file" accept=".json,application/json" style="display: none;" />
+            </div>
+          </div>
+
+          <div style="max-width: 420px;">
+            <label for="customRubricName">Nama Standar Rubrik</label>
+            <input id="customRubricName" type="text" value="Standar Evaluasi Vendor B2B" placeholder="Misal: SOP Audit Vendor ISO 27001" />
+          </div>
+
+          <div class="rubric-table-wrap">
+            <table class="rubric-table">
+              <thead>
+                <tr>
+                  <th style="width: 84px;">Kode</th>
+                  <th style="width: 130px;">Kategori</th>
+                  <th>Deskripsi Kriteria</th>
+                  <th style="width: 82px;">Bobot %</th>
+                  <th style="width: 64px; text-align: center;">Wajib</th>
+                  <th style="width: 56px;"></th>
+                </tr>
+              </thead>
+              <tbody id="rubricRowsBody"></tbody>
+            </table>
+          </div>
+
+          <div class="rubric-footer">
+            <button type="button" id="addCriterionBtn" class="btn-sm">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>Tambah Kriteria</span>
+            </button>
+            <span id="weightSummary" class="weight-meter">Total bobot: 100%</span>
+          </div>
+        </div>
+
+        <label for="fileInput">Berkas Dokumen</label>
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Pilih atau seret file dokumen">
+          <svg class="dropzone-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="18" x2="12" y2="12"></line>
+            <polyline points="9 15 12 12 15 15"></polyline>
+          </svg>
+          <p class="dropzone-title"><span>Pilih dokumen</span> atau seret file ke area ini</p>
+          <p class="dropzone-sub">Mendukung multi-file: PDF, gambar scan, teks, CSV, dan JSON</p>
+          <input id="fileInput" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.csv,.md,.json" style="display: none;" />
+        </div>
+        <div id="fileStack" class="file-stack">
+          <div class="file-empty">Belum ada berkas yang dipilih.</div>
+        </div>
+
+        <div class="form-divider-row">
+          <div class="check-inline">
+            <input id="syncToSheets" type="checkbox" checked />
+            <label for="syncToSheets">Catat ringkasan dan daftar tindak lanjut ke Google Sheets</label>
+          </div>
+        </div>
+
+        <details id="connDetails" class="conn-section">
+          <summary>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <span>Pengaturan Koneksi &amp; Spreadsheet</span>
+          </summary>
+          <div class="conn-fields">
+            <div class="field-grid" style="margin-bottom: 0;">
+              <div>
+                <label for="apiBase">Endpoint Backend</label>
+                <input id="apiBase" type="text" value="https://rubrikaudit-api.vercel.app" placeholder="https://rubrikaudit-api.vercel.app" required />
+              </div>
+              <div>
+                <label for="apiKey">Kunci Akses API (Opsional)</label>
+                <input id="apiKey" type="password" placeholder="Kosongkan bila tidak diaktifkan" />
+              </div>
+              <div class="field-full">
+                <label for="spreadsheetId">ID Google Spreadsheet (Opsional)</label>
+                <input id="spreadsheetId" class="mono" type="text" value="" placeholder="Kosongkan untuk memakai DEFAULT_SPREADSHEET_ID di server" />
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <div class="submit-bar">
+          <button id="submitBtn" class="btn-primary" type="submit">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 11 12 14 22 4"></polyline>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span>Jalankan Audit</span>
+          </button>
+          <div class="progress-track">
+            <div id="statusText" class="progress-label">Menunggu berkas dokumen untuk diperiksa.</div>
+            <div id="progressBar" class="progress-bar">
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <aside class="guide-column" aria-label="Panduan pemeriksaan">
+        <h2 class="guide-title">Prosedur Pemeriksaan</h2>
+        <ol class="guide-steps">
+          <li>Isi nama vendor dan pilih <strong>rubrik penilaian</strong> atau klik <strong>Sesuaikan Kriteria</strong> untuk mengatur standar sendiri.</li>
+          <li>Unggah seluruh berkas pendukung sekaligus agar bukti antar-dokumen dievaluasi secara menyeluruh.</li>
+          <li>Periksa bagian <strong>Tindak Lanjut</strong> untuk melihat kekurangan dokumen dengan prioritas tertinggi.</li>
+          <li>Salin daftar revisi untuk dikirim ke vendor, unduh arsip JSON, atau buka log di Google Sheets.</li>
+        </ol>
+
+        <div class="spec-list">
+          <div class="spec-row">
+            <span>Tab Sinkronisasi</span>
+            <span class="mono">Hasil_Audit, Daftar_Revisi</span>
+          </div>
+          <div class="spec-row">
+            <span>Format Berkas</span>
+            <span>PDF, PNG/JPG, TXT, CSV, JSON</span>
+          </div>
+          <div class="spec-row">
+            <span>Template Rubrik</span>
+            <span>Preset &amp; Custom JSON</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div id="errorBox" class="alert-err" role="alert"></div>
+
+    <section id="resultsSection" class="results-section" aria-live="polite">
+      <div class="report-block" id="sec-summary">
+        <div class="report-head">
+          <div>
+            <h2 class="report-title">
+              <span id="resClient"></span>
+              <span id="resAuditId" class="mono report-id"></span>
+            </h2>
+            <div class="report-sub">
+              Rubrik: <strong id="resRubric"></strong> &middot; Model: <span id="resModel" class="mono"></span> &middot; Berkas: <span id="resFileCount" class="mono"></span>
+            </div>
+          </div>
+          <div class="toolbar-btns">
+            <button type="button" id="copyBtn" class="btn-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Salin Revisi</span>
+            </button>
+            <button type="button" id="jsonBtn" class="btn-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Unduh JSON</span>
+            </button>
+            <button type="button" onclick="window.print()" class="btn-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              <span>Cetak</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-cell">
+            <div class="metric-name">Skor Total</div>
+            <div id="resScore" class="metric-num mono"></div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-name">Status Kelayakan</div>
+            <div id="resEligibility" class="metric-verdict"></div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-name">Wajib Tidak Terpenuhi</div>
+            <div id="resMandatoryFail" class="metric-num mono"></div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-name">Sinkronisasi Sheets</div>
+            <div id="resSheetsSync" style="margin-top: 8px;"></div>
+          </div>
+        </div>
+
+        <p id="resSummary" class="exec-summary"></p>
+      </div>
+
+      <div class="report-block" id="sec-actions">
+        <div class="block-header">
+          <div>
+            <h3 class="block-title">Daftar Tindak Lanjut</h3>
+            <p class="block-subtitle">Kriteria dengan status belum terpenuhi yang perlu dilengkapi vendor atau klien.</p>
+          </div>
+        </div>
+        <div class="surface-frame" id="actionPlanList"></div>
+      </div>
+
+      <div class="report-block">
+        <div class="block-header">
+          <div>
+            <h3 class="block-title">Ringkasan per Kategori</h3>
+            <p class="block-subtitle">Distribusi skor rata-rata dan kelengkapan kriteria di tiap aspek evaluasi.</p>
+          </div>
+        </div>
+        <div class="surface-frame table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Kategori</th>
+                <th class="num-col">Rata-rata Skor</th>
+                <th class="num-col">Total Kriteria</th>
+                <th class="num-col">Memenuhi</th>
+                <th class="num-col">Perlu Revisi</th>
+              </tr>
+            </thead>
+            <tbody id="breakdownBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="report-block" id="sec-findings">
+        <div class="block-header">
+          <div>
+            <h3 class="block-title">Rincian Evaluasi per Kriteria</h3>
+            <p class="block-subtitle">Kutipan bukti dari berkas sumber, catatan gap, dan rekomendasi revisi.</p>
+          </div>
+        </div>
+
+        <div class="tabs" id="filterTabs" role="tablist" aria-label="Filter kriteria">
+          <button type="button" class="tab-btn is-active" data-filter="ALL" role="tab" aria-selected="true">Semua <span id="cAll" class="tab-count">0</span></button>
+          <button type="button" class="tab-btn" data-filter="REVISI" role="tab" aria-selected="false">Perlu Revisi <span id="cRev" class="tab-count">0</span></button>
+          <button type="button" class="tab-btn" data-filter="HIGH" role="tab" aria-selected="false">Kritis &amp; Tinggi <span id="cHigh" class="tab-count">0</span></button>
+          <button type="button" class="tab-btn" data-filter="WAJIB" role="tab" aria-selected="false">Syarat Wajib <span id="cWajib" class="tab-count">0</span></button>
+        </div>
+
+        <div class="surface-frame" id="findingsList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const PROD_API_BASE = "https://rubrikaudit-api.vercel.app";
+
+    const auditForm = document.getElementById("auditForm");
+    const apiBaseInput = document.getElementById("apiBase");
+    const apiKeyInput = document.getElementById("apiKey");
+    const submitBtn = document.getElementById("submitBtn");
+
+    (function initApiBase() {
+      const params = new URLSearchParams(window.location.search);
+      const fromQuery = params.get("api");
+      const saved = localStorage.getItem("rubrikaudit_api_base");
+      const isLocal = ["localhost", "127.0.0.1", ""].includes(window.location.hostname);
+      if (fromQuery) {
+        apiBaseInput.value = fromQuery.trim();
+        localStorage.setItem("rubrikaudit_api_base", fromQuery.trim());
+      } else if (saved && (!saved.includes("127.0.0.1") || isLocal)) {
+        apiBaseInput.value = saved;
+      } else if (isLocal) {
+        apiBaseInput.value = "http://127.0.0.1:8080";
+      } else {
+        apiBaseInput.value = PROD_API_BASE;
+      }
+    })();
+    const statusText = document.getElementById("statusText");
+    const progressBar = document.getElementById("progressBar");
+    const progressFill = document.getElementById("progressFill");
+    const errorBox = document.getElementById("errorBox");
+    const resultsSection = document.getElementById("resultsSection");
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("fileInput");
+    const fileStack = document.getElementById("fileStack");
+    const presetSelect = document.getElementById("presetSelect");
+    const presetHint = document.getElementById("presetHint");
+    const connDetails = document.getElementById("connDetails");
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+
+    const rubricEditor = document.getElementById("rubricEditor");
+    const toggleRubricBtn = document.getElementById("toggleRubricBtn");
+    const customRubricName = document.getElementById("customRubricName");
+    const rubricRowsBody = document.getElementById("rubricRowsBody");
+    const weightSummary = document.getElementById("weightSummary");
+    const importRubricFile = document.getElementById("importRubricFile");
+
+    const DEFAULT_CRITERIA = [
+      { kode: "TD-01", kategori: "Legalitas", kriteria: "NIB / SIUP / Akta Pendirian & Perubahan Terakhir masih berlaku dan sesuai KBLI proyek.", bobot: 20, wajib: true },
+      { kode: "TD-02", kategori: "Perpajakan", kriteria: "NPWP perusahaan, status PKP, dan bukti pelaporan SPT Tahunan tahun pajak terakhir lengkap.", bobot: 20, wajib: true },
+      { kode: "TD-03", kategori: "Teknis", kriteria: "Proposal teknis mencakup arsitektur solusi, timeline implementasi, dan SLA dukungan pasca-implementasi.", bobot: 25, wajib: true },
+      { kode: "TD-04", kategori: "Pengalaman", kriteria: "Melampirkan minimal 2 referensi proyek/kontrak sejenis dalam 3 tahun terakhir beserta nilai kontrak.", bobot: 15, wajib: false },
+      { kode: "TD-05", kategori: "Komersial", kriteria: "RAB/Penawaran harga merinci komponen biaya, PPN, masa berlaku penawaran, serta ditandatangani pejabat berwenang.", bobot: 20, wajib: true }
+    ];
+
+    let presetsCatalog = {};
+    let customCriteria = JSON.parse(JSON.stringify(DEFAULT_CRITERIA));
+    let useCustomRubric = false;
+
+    let filesQueue = [];
+    let currentResult = null;
+    let currentFilter = "ALL";
+    let stepInterval = null;
+
+    function esc(val) {
+      return String(val ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function fmtSize(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function statusChip(status) {
+      if (status === "MEMENUHI") {
+        return `<span class="status-badge badge-ok"><span class="status-dot"></span>${esc(status)}</span>`;
+      }
+      if (status === "SEBAGIAN") {
+        return `<span class="status-badge badge-warn"><span class="status-dot"></span>${esc(status)}</span>`;
+      }
+      return `<span class="status-badge badge-bad"><span class="status-dot"></span>${esc(status)}</span>`;
+    }
+
+    function priorityChip(prio) {
+      if (prio === "KRITIS" || prio === "TINGGI") return `<span class="status-badge badge-bad">Prioritas ${esc(prio)}</span>`;
+      if (prio === "SEDANG") return `<span class="status-badge badge-warn">Prioritas ${esc(prio)}</span>`;
+      return `<span class="status-badge badge-neutral">Prioritas ${esc(prio || "RENDAH")}</span>`;
+    }
+
+    /* Navigation & Mobile Drawer Controls */
+    function closeDrawer() {
+      mobileDrawer.classList.remove("is-open");
+      mobileMenuBtn.setAttribute("aria-expanded", "false");
+    }
+
+    mobileMenuBtn.addEventListener("click", () => {
+      const open = mobileDrawer.classList.toggle("is-open");
+      mobileMenuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!mobileDrawer.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+        closeDrawer();
+      }
+    });
+
+    document.querySelectorAll("[data-drawer-link]").forEach((link) => {
+      link.addEventListener("click", closeDrawer);
+    });
+
+    function openConnectionSettings() {
+      closeDrawer();
+      connDetails.open = true;
+      connDetails.scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById("spreadsheetId").focus({ preventScroll: true });
+    }
+
+    document.getElementById("openSettingsBtn").addEventListener("click", openConnectionSettings);
+    document.getElementById("mobileSettingsBtn").addEventListener("click", openConnectionSettings);
+    document.getElementById("mobileRubricBtn").addEventListener("click", () => {
+      closeDrawer();
+      setRubricEditorOpen(true);
+      rubricEditor.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    document.getElementById("focusUploadBtn").addEventListener("click", (e) => {
+      e.preventDefault();
+      dropzone.scrollIntoView({ behavior: "smooth", block: "center" });
+      dropzone.focus({ preventScroll: true });
+    });
+
+    document.querySelectorAll(".nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        document.querySelectorAll(".nav-link").forEach((item) => item.classList.remove("is-active"));
+        link.classList.add("is-active");
+      });
+    });
+
+    /* Rubric Builder Logic */
+    function updateWeightMeter() {
+      const total = customCriteria.reduce((acc, item) => acc + (Number(item.bobot) || 0), 0);
+      const rounded = Math.round(total * 100) / 100;
+      weightSummary.classList.remove("is-exact", "is-warn");
+      if (Math.abs(rounded - 100) < 0.01) {
+        weightSummary.textContent = `Total bobot: ${rounded}% (Seimbang)`;
+        weightSummary.classList.add("is-exact");
+      } else {
+        weightSummary.textContent = `Total bobot: ${rounded}% (Otomatis dinormalisasi ke 100% saat audit)`;
+        weightSummary.classList.add("is-warn");
+      }
+    }
+
+    function renderRubricRows() {
+      rubricRowsBody.innerHTML = customCriteria.map((row, idx) => `
+        <tr data-row-idx="${idx}">
+          <td><input type="text" class="mono" data-field="kode" value="${esc(row.kode)}" placeholder="KR-01" /></td>
+          <td><input type="text" data-field="kategori" value="${esc(row.kategori)}" placeholder="Kategori" /></td>
+          <td><input type="text" data-field="kriteria" value="${esc(row.kriteria)}" placeholder="Syarat atau bukti yang diperiksa" /></td>
+          <td><input type="number" class="mono" data-field="bobot" min="0" max="100" step="1" value="${esc(row.bobot)}" /></td>
+          <td style="text-align: center;"><input type="checkbox" data-field="wajib" ${row.wajib ? "checked" : ""} aria-label="Syarat wajib" /></td>
+          <td style="text-align: right;">
+            <button type="button" class="btn-link-danger" data-del-crit="${idx}" title="Hapus kriteria">Hapus</button>
+          </td>
+        </tr>
+      `).join("");
+
+      rubricRowsBody.querySelectorAll("input").forEach((inp) => {
+        const handler = (e) => {
+          const tr = e.target.closest("tr");
+          const idx = Number(tr.dataset.rowIdx);
+          const field = e.target.dataset.field;
+          if (field === "wajib") {
+            customCriteria[idx].wajib = e.target.checked;
+          } else if (field === "bobot") {
+            customCriteria[idx].bobot = Number(e.target.value) || 0;
+            updateWeightMeter();
+          } else {
+            customCriteria[idx][field] = e.target.value;
+          }
+        };
+        inp.addEventListener("input", handler);
+        inp.addEventListener("change", handler);
+      });
+
+      rubricRowsBody.querySelectorAll("[data-del-crit]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (customCriteria.length <= 1) return;
+          customCriteria.splice(Number(btn.dataset.delCrit), 1);
+          renderRubricRows();
+        });
+      });
+
+      updateWeightMeter();
+    }
+
+    function setRubricEditorOpen(open) {
+      useCustomRubric = open;
+      rubricEditor.classList.toggle("is-open", open);
+      toggleRubricBtn.textContent = open ? "Gunakan Preset Standar" : "Sesuaikan Kriteria";
+      if (open) {
+        if (presetSelect.querySelector('option[value="__custom__"]')) {
+          presetSelect.value = "__custom__";
+        }
+        presetHint.textContent = "Mode rubrik kustom aktif — evaluasi mengikuti daftar kriteria di bawah.";
+        renderRubricRows();
+      } else {
+        const firstPreset = Array.from(presetSelect.options).find((o) => o.value !== "__custom__");
+        if (firstPreset) presetSelect.value = firstPreset.value;
+        refreshPresetHint();
+      }
+    }
+
+    function cloneFromPreset(presetId) {
+      const preset = presetsCatalog[presetId];
+      const rawList = preset?.criteria || preset?.kriteria || preset?.items || DEFAULT_CRITERIA;
+      customCriteria = rawList.map((c, idx) => ({
+        kode: c.kode || c.code || `KR-0${idx + 1}`,
+        kategori: c.kategori || c.category || "Umum",
+        kriteria: c.kriteria || c.criterion || c.description || "",
+        bobot: Number(c.bobot ?? c.weight ?? 20),
+        wajib: Boolean(c.wajib ?? c.mandatory ?? false),
+      }));
+      const baseTitle = preset?.nama || preset?.rubric_name || preset?.name || "Tender Pengadaan B2B";
+      customRubricName.value = `${baseTitle} (Disesuaikan)`;
+      renderRubricRows();
+    }
+
+    toggleRubricBtn.addEventListener("click", () => {
+      setRubricEditorOpen(!useCustomRubric);
+    });
+
+    document.getElementById("clonePresetBtn").addEventListener("click", () => {
+      const firstPreset = Array.from(presetSelect.options).find((o) => o.value !== "__custom__");
+      cloneFromPreset(firstPreset ? firstPreset.value : "tender_b2b");
+    });
+
+    document.getElementById("addCriterionBtn").addEventListener("click", () => {
+      const nextNum = String(customCriteria.length + 1).padStart(2, "0");
+      customCriteria.push({
+        kode: `KR-${nextNum}`,
+        kategori: "Kepatuhan",
+        kriteria: "",
+        bobot: 10,
+        wajib: false,
+      });
+      renderRubricRows();
+    });
+
+    document.getElementById("exportRubricBtn").addEventListener("click", () => {
+      const payload = {
+        rubric_name: customRubricName.value.trim() || "Standar Rubrik Kustom",
+        criteria: customCriteria,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "template-rubrik-audit.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("importRubricBtn").addEventListener("click", () => {
+      importRubricFile.click();
+    });
+
+    importRubricFile.addEventListener("change", async () => {
+      const file = importRubricFile.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        const list = Array.isArray(parsed) ? parsed : (parsed.criteria || parsed.kriteria || []);
+        if (!Array.isArray(list) || !list.length) {
+          throw new Error("Format JSON rubrik tidak berisi daftar kriteria.");
+        }
+        customCriteria = list.map((c, idx) => ({
+          kode: c.kode || c.code || `KR-0${idx + 1}`,
+          kategori: c.kategori || c.category || "Umum",
+          kriteria: c.kriteria || c.criterion || "",
+          bobot: Number(c.bobot ?? c.weight ?? 10),
+          wajib: Boolean(c.wajib ?? c.mandatory ?? false),
+        }));
+        if (parsed.rubric_name) customRubricName.value = parsed.rubric_name;
+        setRubricEditorOpen(true);
+      } catch (err) {
+        errorBox.textContent = `Gagal mengimpor file rubrik JSON:\n${err.message || err}`;
+        errorBox.style.display = "block";
+      } finally {
+        importRubricFile.value = "";
+      }
+    });
+
+    /* File Queue Handling */
+    function renderFiles() {
+      if (!filesQueue.length) {
+        fileStack.innerHTML = `<div class="file-empty">Belum ada berkas yang dipilih.</div>`;
+        return;
+      }
+
+      fileStack.innerHTML = filesQueue.map((file, i) => `
+        <div class="file-row">
+          <div class="file-meta">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span class="file-name">${esc(file.name)}</span>
+            <span class="file-size mono">${fmtSize(file.size)}</span>
+          </div>
+          <button type="button" class="btn-link-danger" data-remove="${i}">Hapus</button>
+        </div>
+      `).join("");
+
+      fileStack.querySelectorAll("[data-remove]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filesQueue.splice(Number(btn.dataset.remove), 1);
+          renderFiles();
+        });
+      });
+    }
+
+    function queueFiles(list) {
+      for (const f of list) {
+        if (!filesQueue.some((item) => item.name === f.name && item.size === f.size)) {
+          filesQueue.push(f);
+        }
+      }
+      renderFiles();
+    }
+
+    dropzone.addEventListener("click", () => fileInput.click());
+    dropzone.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        fileInput.click();
+      }
+    });
+    dropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropzone.classList.add("is-drag");
+    });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("is-drag"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("is-drag");
+      if (e.dataTransfer?.files?.length) queueFiles(e.dataTransfer.files);
+    });
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files?.length) queueFiles(fileInput.files);
+      fileInput.value = "";
+    });
+
+    /* Presets Sync */
+    async function syncPresets() {
+      const base = apiBaseInput.value.trim().replace(/\/+$/, "");
+      if (!base) return;
+      const apiKey = apiKeyInput.value.trim();
+      const headers = {};
+      if (apiKey) headers["X-API-Key"] = apiKey;
+      try {
+        const res = await fetch(`${base}/api/v1/presets`, { headers });
+        if (!res.ok) return;
+        const payload = await res.json();
+        const items = Array.isArray(payload) ? payload : (payload.presets || []);
+        if (!items.length) return;
+        presetsCatalog = {};
+        const optionsHtml = items.map((p) => {
+          const id = p.preset_id || p.id;
+          const title = p.nama || p.rubric_name || p.name || id;
+          const desc = p.deskripsi || p.description || "";
+          presetsCatalog[id] = p;
+          return `<option value="${esc(id)}" data-desc="${esc(desc)}">${esc(title)}</option>`;
+        }).join("");
+        presetSelect.innerHTML = optionsHtml + `<option value="__custom__">Rubrik Kustom (Disesuaikan)</option>`;
+        if (items[0]) {
+          cloneFromPreset(items[0].preset_id || items[0].id);
+        }
+        refreshPresetHint();
+      } catch (_) {}
+    }
+
+    apiBaseInput.addEventListener("change", () => {
+      const val = apiBaseInput.value.trim();
+      if (val) localStorage.setItem("rubrikaudit_api_base", val);
+      syncPresets();
+    });
+    apiKeyInput.addEventListener("change", syncPresets);
+
+    function refreshPresetHint() {
+      if (presetSelect.value === "__custom__") {
+        setRubricEditorOpen(true);
+        return;
+      }
+      if (useCustomRubric) {
+        useCustomRubric = false;
+        rubricEditor.classList.remove("is-open");
+        toggleRubricBtn.textContent = "Sesuaikan Kriteria";
+      }
+      const chosen = presetSelect.options[presetSelect.selectedIndex];
+      if (chosen?.dataset?.desc) {
+        presetHint.textContent = chosen.dataset.desc;
+      }
+    }
+
+    presetSelect.addEventListener("change", refreshPresetHint);
+    syncPresets();
+
+    /* Progress State */
+    function beginProgress() {
+      const stages = [
+        { text: "Membaca isi berkas dan mengekstrak bukti...", pct: "35%" },
+        { text: "Mengevaluasi setiap kriteria pada rubrik...", pct: "70%" },
+        { text: "Menghitung skor akhir dan memperbarui Google Sheets...", pct: "90%" }
+      ];
+      let idx = 0;
+      progressBar.classList.add("active");
+      statusText.textContent = stages[0].text;
+      progressFill.style.width = stages[0].pct;
+
+      stepInterval = setInterval(() => {
+        idx = Math.min(idx + 1, stages.length - 1);
+        statusText.textContent = stages[idx].text;
+        progressFill.style.width = stages[idx].pct;
+      }, 2800);
+    }
+
+    function endProgress(finalText, ok = true) {
+      if (stepInterval) {
+        clearInterval(stepInterval);
+        stepInterval = null;
+      }
+      if (ok) {
+        progressFill.style.width = "100%";
+        setTimeout(() => progressBar.classList.remove("active"), 700);
+      } else {
+        progressBar.classList.remove("active");
+      }
+      statusText.textContent = finalText;
+    }
+
+    /* Audit Submission */
+    auditForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorBox.style.display = "none";
+      errorBox.textContent = "";
+
+      if (!filesQueue.length) {
+        errorBox.textContent = "Pilih atau seret minimal satu berkas dokumen sebelum menjalankan audit.";
+        errorBox.style.display = "block";
+        return;
+      }
+
+      const base = document.getElementById("apiBase").value.trim().replace(/\/+$/, "");
+      const apiKey = document.getElementById("apiKey").value.trim();
+      const sheetId = document.getElementById("spreadsheetId").value.trim();
+      const syncSheets = document.getElementById("syncToSheets").checked;
+
+      const body = new FormData();
+      body.append("client_name", document.getElementById("clientName").value.trim());
+
+      if (useCustomRubric || presetSelect.value === "__custom__") {
+        const validCriteria = customCriteria.filter((c) => c.kriteria.trim() !== "");
+        if (!validCriteria.length) {
+          errorBox.textContent = "Isi minimal satu deskripsi kriteria pada standar rubrik kustom.";
+          errorBox.style.display = "block";
+          return;
+        }
+        body.append("rubric_name", customRubricName.value.trim() || "Standar Rubrik Kustom");
+        body.append("rubric_json", JSON.stringify(validCriteria));
+      } else if (presetSelect.value) {
+        body.append("preset_id", presetSelect.value);
+      }
+
+      if (sheetId) body.append("spreadsheet_id", sheetId);
+      body.append("sync_to_sheets", syncSheets ? "true" : "false");
+      for (const f of filesQueue) body.append("files", f, f.name);
+
+      const headers = {};
+      if (apiKey) headers["X-API-Key"] = apiKey;
+
+      submitBtn.disabled = true;
+      beginProgress();
+
+      try {
+        const res = await fetch(`${base}/api/v1/audit`, {
+          method: "POST",
+          headers,
+          body,
+        });
+        const rawText = await res.text();
+        let data = null;
+        try {
+          data = rawText ? JSON.parse(rawText) : {};
+        } catch (_) {
+          data = { detail: `HTTP ${res.status}: ${rawText.slice(0, 300) || res.statusText}` };
+        }
+        if (!res.ok) {
+          throw new Error(typeof data.detail === "string" ? data.detail : JSON.stringify(data, null, 2));
+        }
+        currentResult = data;
+        currentFilter = "ALL";
+        renderReport(data, sheetId);
+        endProgress(`Selesai — ID ${data.audit_id}`, true);
+        resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (err) {
+        errorBox.textContent = `Proses audit gagal:\n${err.message || err}`;
+        errorBox.style.display = "block";
+        endProgress("Audit gagal dijalankan.", false);
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    /* Render Audit Report */
+    function renderReport(data, fallbackSheetId) {
+      resultsSection.style.display = "block";
+      document.getElementById("resClient").textContent = data.client_name || "-";
+      document.getElementById("resAuditId").textContent = data.audit_id || "-";
+      document.getElementById("resRubric").textContent = data.rubric_name || "-";
+      document.getElementById("resModel").textContent = data.model_used || "-";
+      document.getElementById("resFileCount").textContent = `${(data.files_analyzed || []).length} file`;
+      document.getElementById("resScore").textContent = data.skor_total ?? "-";
+      document.getElementById("resEligibility").textContent = data.status_kelayakan || "-";
+      document.getElementById("resMandatoryFail").textContent = data.mandatory_failed_count ?? 0;
+      document.getElementById("resSummary").textContent = data.ringkasan_eksekutif || "";
+
+      const sync = data.sheets_sync || {};
+      const sheetId = sync.spreadsheet_id || fallbackSheetId;
+      const sheetUrl = sync.spreadsheet_url || (sheetId ? `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/edit` : null);
+      const syncBox = document.getElementById("resSheetsSync");
+
+      if (sync.synced) {
+        syncBox.innerHTML = `<span class="status-badge badge-ok"><span class="status-dot"></span>Tersinkron</span>` +
+          (sheetUrl
+            ? `<div><a class="sheet-link" href="${esc(sheetUrl)}" target="_blank" rel="noopener"><span>Buka Spreadsheet</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></div>`
+            : "");
+      } else {
+        syncBox.innerHTML = `<span class="status-badge badge-warn"><span class="status-dot"></span>Tidak Aktif / Gagal</span>` +
+          `<div class="field-caption" style="margin-top: 4px;">${esc(sync.message || "Sinkronisasi tidak dijalankan")}</div>`;
+      }
+
+      const findings = data.temuan || [];
+      const pending = findings.filter((item) => item.status !== "MEMENUHI");
+      const actionContainer = document.getElementById("actionPlanList");
+
+      if (!pending.length) {
+        actionContainer.innerHTML = `
+          <div class="empty-state">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <div>
+              <strong>Tidak ada catatan revisi</strong>
+              Seluruh kriteria pada rubrik ini telah terpenuhi oleh berkas yang diperiksa.
+            </div>
+          </div>`;
+      } else {
+        actionContainer.innerHTML = pending.map((item) => `
+          <div class="ledger-row">
+            <div class="action-head">
+              <div class="action-id-group">
+                <span class="action-code mono">${esc(item.kode)}</span>
+                <span class="action-cat">${esc(item.kategori)}</span>
+                ${item.wajib ? `<span class="status-badge badge-neutral">Wajib</span>` : ""}
+              </div>
+              ${priorityChip(item.prioritas)}
+            </div>
+            <p class="action-gap"><strong>Gap:</strong> ${esc(item.catatan_gap)}</p>
+            <p class="action-rec"><strong>Tindakan:</strong> ${esc(item.rekomendasi_revisi)}</p>
+          </div>
+        `).join("");
+      }
+
+      const breakdown = data.breakdown_kategori || [];
+      document.getElementById("breakdownBody").innerHTML = breakdown.length
+        ? breakdown.map((row) => `
+          <tr>
+            <td><strong>${esc(row.kategori)}</strong></td>
+            <td class="num-col mono">${esc(row.skor_rata_rata)}</td>
+            <td class="num-col mono">${esc(row.total_kriteria)}</td>
+            <td class="num-col mono">${esc(row.memenuhi)}</td>
+            <td class="num-col mono">${esc(row.perlu_revisi)}</td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="5" style="color: var(--text-meta); padding: 20px 16px;">Belum ada ringkasan kategori untuk audit ini.</td></tr>`;
+
+      document.getElementById("cAll").textContent = findings.length;
+      document.getElementById("cRev").textContent = pending.length;
+      document.getElementById("cHigh").textContent = findings.filter((i) => i.prioritas === "KRITIS" || i.prioritas === "TINGGI").length;
+      document.getElementById("cWajib").textContent = findings.filter((i) => Boolean(i.wajib)).length;
+
+      renderFindings();
+    }
+
+    function renderFindings() {
+      const findings = currentResult?.temuan || [];
+      const filtered = findings.filter((item) => {
+        if (currentFilter === "REVISI") return item.status !== "MEMENUHI";
+        if (currentFilter === "HIGH") return item.prioritas === "KRITIS" || item.prioritas === "TINGGI";
+        if (currentFilter === "WAJIB") return Boolean(item.wajib);
+        return true;
+      });
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        const active = btn.dataset.filter === currentFilter;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+
+      const listEl = document.getElementById("findingsList");
+      if (!filtered.length) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <div>
+              <strong>Tidak ada kriteria pada filter ini</strong>
+              Pilih tab filter lain untuk meninjau keseluruhan hasil evaluasi.
+            </div>
+          </div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((item) => `
+        <article class="finding-row">
+          <div class="finding-top">
+            <div class="action-id-group">
+              <span class="action-code mono">${esc(item.kode)}</span>
+              <span class="action-cat">${esc(item.kategori)}</span>
+              ${item.wajib ? `<span class="status-badge badge-neutral">Wajib</span>` : ""}
+            </div>
+            <div class="finding-meta">
+              ${statusChip(item.status)}
+              <span class="mono">Skor ${esc(item.skor_kriteria)} &middot; Bobot ${esc(item.bobot_efektif)}% &middot; ${esc(item.prioritas)}</span>
+            </div>
+          </div>
+          <p class="finding-crit">${esc(item.kriteria)}</p>
+          <div class="detail-grid">
+            <div><span class="detail-k">Dokumen Sumber</span><span class="detail-v">${esc(item.dokumen_sumber)}</span></div>
+            <div><span class="detail-k">Bukti / Kutipan</span><span class="detail-v">${esc(item.bukti_kutipan)}</span></div>
+            <div><span class="detail-k">Catatan Gap</span><span class="detail-v">${esc(item.catatan_gap || "Tidak ada")}</span></div>
+            <div><span class="detail-k">Rekomendasi Revisi</span><span class="detail-v">${esc(item.rekomendasi_revisi)}</span></div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("filterTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      currentFilter = btn.dataset.filter;
+      renderFindings();
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      if (!currentResult) return;
+      const d = currentResult;
+      const revs = (d.temuan || []).filter((t) => t.status !== "MEMENUHI");
+      const text = [
+        `REKAP AUDIT DOKUMEN — ${d.client_name} (${d.audit_id})`,
+        `Rubrik: ${d.rubric_name} | Skor: ${d.skor_total} | Kelayakan: ${d.status_kelayakan}`,
+        ``,
+        `DAFTAR TINDAK LANJUT:`,
+        ...(revs.length
+          ? revs.map((r, idx) => `${idx + 1}. [${r.kode} | ${r.kategori} | Prioritas ${r.prioritas}] ${r.rekomendasi_revisi}`)
+          : ["- Tidak ada revisi."])
+      ].join("\n");
+      await navigator.clipboard.writeText(text);
+      statusText.textContent = "Checklist revisi disalin ke clipboard.";
+    });
+
+    document.getElementById("jsonBtn").addEventListener("click", () => {
+      if (!currentResult) return;
+      const blob = new Blob([JSON.stringify(currentResult, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${currentResult.audit_id || "audit-report"}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
