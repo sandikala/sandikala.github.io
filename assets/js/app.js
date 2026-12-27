@@ -1360,12 +1360,13 @@ function init() {
   );
 
   $$("[data-copy-email]").forEach((btn) =>
-    btn.addEventListener("click", () =>
+    btn.addEventListener("click", () => {
+      const targetEmail = btn.getAttribute("data-copy-email") || PROFILE.email;
       copyText(
-        PROFILE.email,
-        state.lang === "en" ? `Copied: ${PROFILE.email}` : `Disalin: ${PROFILE.email}`
-      )
-    )
+        targetEmail,
+        state.lang === "en" ? `Copied: ${targetEmail}` : `Disalin: ${targetEmail}`
+      );
+    })
   );
 
   $("#print-cv-btn")?.addEventListener("click", () => window.print());
