@@ -8,7 +8,8 @@
 export const PROFILE = {
   name: "Dr. Mindit Eriyadi",
   fullName: "Dr. Mindit Eriyadi",
-  email: "mindit@telkomuniversity.ac.id",
+  email: "mindit@sensing.web.id",
+  institutionalEmail: "mindit@telkomuniversity.ac.id",
   domain: "sensing.web.id",
   githubUser: "sandikala",
   orcid: "0000-0002-5842-3212",
