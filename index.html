@@ -87,10 +87,7 @@
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="#hero" class="brand" aria-label="Dr. Mindit Eriyadi - sensing.web.id">
-        <span class="ping-wrap" aria-hidden="true">
-          <span class="ping-ring"></span>
-          <span class="ping-core"></span>
-        </span>
+        <span class="brand-dot" aria-hidden="true"></span>
         <span class="brand-name">Dr. Mindit Eriyadi</span>
         <span class="brand-domain-pill">sensing.web.id</span>
       </a>
@@ -116,13 +113,6 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="hud-icon-btn" id="cmd-open-btn" aria-label="Quick search (Ctrl+K)" title="Quick search (Ctrl+K)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-          </svg>
-          <kbd class="kbd-hint">⌘K</kbd>
-        </button>
-
         <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language English / Indonesian" title="Switch language">
           <span class="lang-pill active" data-lang-label="en">EN</span>
           <span class="lang-sep">/</span>
@@ -163,7 +153,7 @@
       <div class="hero-hud-top">
         <div class="hud-group">
           <button type="button" class="hud-pill hud-pill-active" id="toggle-3d-btn" title="Toggle 3D rotation">
-            <span class="status-dot status-dot-emerald"></span>
+            <span class="status-dot status-dot-emerald status-dot-live"></span>
             <span id="toggle-3d-label">3D View: ON</span>
           </button>
 
@@ -239,7 +229,7 @@
           </div>
 
           <p class="hero-desc" data-i18n="hero.desc">
-            Ph.D. in Electrical Engineering &amp; Informatics from <strong>Institut Teknologi Bandung (ITB)</strong> and <strong>Assistant Professor at Telkom University</strong>. Architecting <em>Unified &amp; Sustainable Sensing as a Service (USSenaaS)</em>, privacy-preserving <em>vehicular sensing (HE-SMPC)</em>, and intelligent AIoT systems for sustainable Smart X ecosystems.
+            Assistant Professor at <strong>Telkom University</strong> with a doctorate in Electrical Engineering &amp; Informatics from <strong>Institut Teknologi Bandung (ITB)</strong>. My work focuses on <em>Unified &amp; Sustainable Sensing as a Service (USSenaaS)</em>, privacy-preserving <em>vehicular sensing (HE-SMPC)</em>, and applied AIoT systems.
           </p>
 
           <div class="hero-btn-row">
@@ -258,17 +248,15 @@
         <span data-i18n="hero.showInfo">Show Info ↑</span>
       </button>
 
-      <!-- Bottom-Right Live Telemetry HUD Pill -->
+      <!-- Bottom-Right Conceptual 3D Status HUD -->
       <div class="hero-hud-bottom">
         <div class="telemetry-pill" id="scene-telemetry-pill">
           <span class="status-dot status-dot-emerald"></span>
           <strong id="hud-scene-name">CitySensing</strong>
           <span class="hud-sep">•</span>
-          <span id="hud-scene-sub">USSenaaS 3D Urban Grid</span>
+          <span id="hud-scene-sub">Conceptual 3D Topology</span>
           <span class="hud-sep">•</span>
-          <span class="hud-metric" id="hud-scene-metric">1,380 pts</span>
-          <span class="hud-sep">•</span>
-          <span id="hud-scene-extra">Bandung · UEQ</span>
+          <span id="hud-scene-extra">Drag to Orbit</span>
         </div>
         <button type="button" class="hud-pill hud-reset-btn" id="reset-camera-btn" title="Reset 3D camera angle">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -332,13 +320,13 @@
           <div class="about-right reveal">
             <div class="bio-prose">
               <p data-i18n="about.p1">
-                I am <strong>Dr. Mindit Eriyadi</strong>, an <strong>Assistant Professor and Researcher at Telkom University</strong>, Bandung, Indonesia, and an active researcher at the <strong>Intelligent Sensing – IoT (IS-IoT) Centre of Excellence</strong>. I earned my Doctorate (Ph.D.) in Electrical Engineering and Informatics from the <strong>School of Electrical Engineering and Informatics (STEI), Institut Teknologi Bandung (ITB)</strong>, following my Master of Engineering (M.T.) in Electrical Engineering from ITB and Bachelor of Education (S.Pd.) in Electrical Engineering Education from Universitas Pendidikan Indonesia (UPI).
+                I am <strong>Dr. Mindit Eriyadi</strong>, an <strong>Assistant Professor and Researcher at Telkom University</strong> in Bandung, Indonesia, and a member of the <strong>Intelligent Sensing – IoT (IS-IoT) Centre of Excellence</strong>. I received my doctorate (Dr.) in Electrical Engineering and Informatics from the <strong>School of Electrical Engineering and Informatics (STEI), Institut Teknologi Bandung (ITB)</strong>, following an M.T. in Electrical Engineering from ITB and an S.Pd. from Universitas Pendidikan Indonesia (UPI).
               </p>
               <p data-i18n="about.p2">
-                My research sits at the intersection of <em>Intelligent Sensing</em>, <em>AIoT</em>, machine learning, and sustainable smart cities. Collaborating across ITB and Telkom University, I introduced <a href="#research" class="link-emerald">USSenaaS</a> (<em>IEEE Access</em> Vol. 13, 2025), architected <a href="#portfolio" class="link-cyan">Adaptive Vehicular Sensing &amp; HE-SMPC</a> (<em>ICT Express</em>, 2026) for privacy-preserving urban telemetry, and evaluated the <a href="#portfolio" class="link-emerald">CitySensing</a> environmental dashboard through UX studies (<em>IEEE ICISS</em>, 2026).
+                My research focuses on <em>Intelligent Sensing</em>, <em>AIoT</em>, machine learning, and urban sensor networks. Working with colleagues across ITB and Telkom University, I formulated <a href="#research" class="link-emerald">USSenaaS</a> (<em>IEEE Access</em> Vol. 13, 2025), designed <a href="#portfolio" class="link-cyan">Adaptive Vehicular Sensing &amp; HE-SMPC</a> (<em>ICT Express</em>, 2026) for privacy-preserving telemetry, and evaluated the <a href="#portfolio" class="link-emerald">CitySensing</a> environmental dashboard using UEQ studies (<em>IEEE ICISS</em>, 2026).
               </p>
               <p data-i18n="about.p3">
-                Beyond academia, I have advised national and international transformation initiatives—including serving as an <strong>Expert Consultant for the UNDP Partnership for Market Readiness (PMR) Indonesia</strong> on energy-sector GHG mitigation and MRV systems, and as a member of the <strong>ICT Expert Team</strong> for Indonesia's education digital transformation program. I also maintain open research code and interactive engineering courseware on <a href="https://github.com/sandikala" target="_blank" rel="noopener noreferrer" class="link-underline">GitHub @sandikala</a>.
+                Outside university teaching and research, I have contributed to national policy and digital transformation programs. I served as an <strong>Expert Consultant for the UNDP Partnership for Market Readiness (PMR) Indonesia</strong> on energy-sector GHG mitigation and MRV systems, and on the <strong>ICT Expert Team</strong> for Indonesia's education digital transformation program. Open research notebooks and teaching portals are published on <a href="https://github.com/sandikala" target="_blank" rel="noopener noreferrer" class="link-underline">GitHub @sandikala</a>.
               </p>
             </div>
 
@@ -373,11 +361,11 @@
             <div class="impact-strip">
               <div class="impact-cell">
                 <span class="impact-num" id="metric-works">43+</span>
-                <span class="impact-lbl" data-i18n="metrics.works">Indexed Works</span>
+                <span class="impact-lbl" data-i18n="metrics.works">Works · OpenAlex</span>
               </div>
               <div class="impact-cell">
                 <span class="impact-num" id="metric-citations">230</span>
-                <span class="impact-lbl" data-i18n="metrics.citations">Scholar Citations</span>
+                <span class="impact-lbl" data-i18n="metrics.citations">Citations · Scholar</span>
               </div>
               <div class="impact-cell">
                 <span class="impact-num" id="metric-hindex">9</span>
@@ -386,14 +374,6 @@
               <div class="impact-cell">
                 <span class="impact-num">~913</span>
                 <span class="impact-lbl" data-i18n="metrics.sinta">SINTA Score</span>
-              </div>
-              <div class="impact-cell impact-sync-cell">
-                <button type="button" class="sync-btn" id="sync-openalex-btn">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
-                  </svg>
-                  <span id="sync-openalex-text" data-i18n="metrics.sync">Sync Live</span>
-                </button>
               </div>
             </div>
           </div>
@@ -541,6 +521,7 @@
           Interactive web laboratories and engineering courseware hosted free on GitHub Pages.
         </p>
 
+        <div class="featured-lab-grid reveal" id="featured-lab-grid"></div>
         <div class="lab-grid reveal" id="lab-projects-grid"></div>
       </div>
     </section>
@@ -656,7 +637,7 @@
           <!-- Right 7 cols: Smart Contact Form -->
           <form class="contact-form-card reveal" id="inquiry-form" novalidate>
             <div class="form-head">
-              <span class="mono-eyebrow" data-i18n="contact.formBadge">SMART INQUIRY COMPOSER</span>
+              <span class="mono-eyebrow" data-i18n="contact.formBadge">SEND A MESSAGE</span>
               <span class="mono-micro" data-i18n="contact.formNote">100% static · privacy-friendly · no cookies</span>
             </div>
 
@@ -737,20 +718,6 @@
         <a id="cite-doi-link" href="#" target="_blank" rel="noopener noreferrer" class="hl-link">Open DOI ↗</a>
         <button type="button" class="btn-solid btn-sm" id="cite-copy-btn" data-i18n="modal.copyCite">Copy Citation</button>
       </div>
-    </div>
-  </div>
-
-  <!-- Command Palette (Ctrl+K) -->
-  <div class="modal-backdrop" id="cmd-modal" hidden role="dialog" aria-modal="true" aria-label="Quick search">
-    <div class="cmd-panel">
-      <div class="cmd-input-row">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-        </svg>
-        <input type="text" id="cmd-input" placeholder="Jump to section, search papers, copy email, switch language..." autocomplete="off" />
-        <kbd class="kbd-hint">ESC</kbd>
-      </div>
-      <ul class="cmd-list" id="cmd-list" role="listbox"></ul>
     </div>
   </div>
 

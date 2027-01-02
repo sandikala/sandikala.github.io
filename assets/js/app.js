@@ -5,6 +5,7 @@ import {
   ARCH_LAYERS,
   PUBLICATIONS,
   CORE_PROJECTS,
+  FEATURED_LABS,
   LAB_PROJECTS,
   TIMELINE_CAREER,
   TIMELINE_EDU,
@@ -404,10 +405,12 @@ function initPointCloudHero() {
   function updateHudMeta() {
     const meta = SCENE_META[state.scene];
     if (!meta) return;
-    $("#hud-scene-name").textContent = meta.name;
-    $("#hud-scene-sub").textContent = meta.sub;
-    $("#hud-scene-metric").textContent = meta.metric;
-    $("#hud-scene-extra").textContent = meta.extra;
+    const nameEl = $("#hud-scene-name");
+    const subEl = $("#hud-scene-sub");
+    const extraEl = $("#hud-scene-extra");
+    if (nameEl) nameEl.textContent = meta.name;
+    if (subEl) subEl.textContent = meta.sub;
+    if (extraEl) extraEl.textContent = meta.extra;
   }
 
   function resize() {
@@ -698,86 +701,6 @@ function initPointCloudHero() {
 }
 
 /* ==========================================================================
-   Core Science Visual Diagrams (Bright Scientific SVGs)
-   ========================================================================== */
-function getCoreVisualSvg(type) {
-  if (type === "hesmpc") {
-    return `
-      <svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="640" height="360" fill="#F2FAF8"/>
-        <g stroke="#0284C7" stroke-opacity="0.11" stroke-width="1">
-          <path d="M0 72H640M0 144H640M0 216H640M0 288H640"/>
-          <path d="M128 0V360M256 0V360M384 0V360M512 0V360"/>
-        </g>
-        <circle cx="320" cy="180" r="118" fill="#0284C7" fill-opacity="0.06" stroke="#0284C7" stroke-opacity="0.32" stroke-width="1.5" stroke-dasharray="6 5"/>
-        <circle cx="320" cy="180" r="76" fill="#059669" fill-opacity="0.08" stroke="#059669" stroke-opacity="0.45" stroke-width="1.8"/>
-        <polygon points="320,126 367,153 367,207 320,234 273,207 273,153" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
-        <text x="320" y="176" text-anchor="middle" fill="#0F172A" font-family="monospace" font-size="14" font-weight="700">HE-SMPC</text>
-        <text x="320" y="196" text-anchor="middle" fill="#059669" font-family="monospace" font-size="10">PRIVACY CORE</text>
-        <g stroke="#0284C7" stroke-opacity="0.55" stroke-width="1.6">
-          <line x1="120" y1="110" x2="273" y2="155"/><line x1="120" y1="250" x2="273" y2="205"/>
-          <line x1="520" y1="110" x2="367" y2="155"/><line x1="520" y1="250" x2="367" y2="205"/>
-        </g>
-        <circle cx="120" cy="110" r="16" fill="#FFFFFF" stroke="#0284C7" stroke-width="2"/><circle cx="120" cy="110" r="5" fill="#0284C7"/>
-        <circle cx="120" cy="250" r="16" fill="#FFFFFF" stroke="#059669" stroke-width="2"/><circle cx="120" cy="250" r="5" fill="#059669"/>
-        <circle cx="520" cy="110" r="16" fill="#FFFFFF" stroke="#F97316" stroke-width="2"/><circle cx="520" cy="110" r="5" fill="#F97316"/>
-        <circle cx="520" cy="250" r="16" fill="#FFFFFF" stroke="#0284C7" stroke-width="2"/><circle cx="520" cy="250" r="5" fill="#0284C7"/>
-        <text x="120" y="82" text-anchor="middle" fill="#475569" font-family="monospace" font-size="11">VEH-01</text>
-        <text x="120" y="284" text-anchor="middle" fill="#475569" font-family="monospace" font-size="11">VEH-02</text>
-        <text x="520" y="82" text-anchor="middle" fill="#475569" font-family="monospace" font-size="11">MPC-A</text>
-        <text x="520" y="284" text-anchor="middle" fill="#475569" font-family="monospace" font-size="11">SMART X</text>
-      </svg>`;
-  }
-  if (type === "citysensing") {
-    return `
-      <svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="640" height="360" fill="#F0FAF6"/>
-        <path d="M40 280C120 220 190 250 270 195C350 140 430 175 510 120C555 90 595 100 620 85" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
-        <path d="M40 280C120 220 190 250 270 195C350 140 430 175 510 120C555 90 595 100 620 85V320H40V280Z" fill="#10B981" fill-opacity="0.14"/>
-        <rect x="64" y="54" width="176" height="82" rx="14" fill="#FFFFFF" stroke="#059669" stroke-opacity="0.28"/>
-        <text x="84" y="84" fill="#047857" font-family="monospace" font-size="11" font-weight="600">CITYSENSING NODE</text>
-        <text x="84" y="114" fill="#0F172A" font-family="system-ui" font-size="24" font-weight="800">UEQ 2.14</text>
-        <rect x="420" y="220" width="166" height="76" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-opacity="0.28"/>
-        <text x="438" y="248" fill="#0284C7" font-family="monospace" font-size="11" font-weight="600">DIGITAL TRIPLETS</text>
-        <text x="438" y="276" fill="#0F172A" font-family="monospace" font-size="15" font-weight="700">48 Urban Nodes</text>
-        <circle cx="270" cy="195" r="8" fill="#FFFFFF" stroke="#059669" stroke-width="3"/>
-        <circle cx="510" cy="120" r="8" fill="#FFFFFF" stroke="#F97316" stroke-width="3"/>
-      </svg>`;
-  }
-  if (type === "lighting") {
-    return `
-      <svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="640" height="360" fill="#FFFBF2"/>
-        <path d="M60 290H580" stroke="#94A3B8" stroke-width="2" stroke-dasharray="8 6"/>
-        <polygon points="180,95 100,290 260,290" fill="#F59E0B" fill-opacity="0.16"/>
-        <polygon points="340,95 260,290 420,290" fill="#10B981" fill-opacity="0.15"/>
-        <polygon points="500,95 420,290 580,290" fill="#0284C7" fill-opacity="0.14"/>
-        <g stroke="#334155" stroke-width="3" stroke-linecap="round">
-          <path d="M150 290V85H180"/><path d="M310 290V85H340"/><path d="M470 290V85H500"/>
-        </g>
-        <circle cx="180" cy="95" r="9" fill="#F59E0B"/><circle cx="340" cy="95" r="9" fill="#059669"/><circle cx="500" cy="95" r="9" fill="#0284C7"/>
-        <rect x="64" y="34" width="248" height="34" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-opacity="0.32"/>
-        <text x="80" y="56" fill="#B45309" font-family="monospace" font-size="11.5" font-weight="600">FUZZY + PSO · SNI LIGHTING</text>
-      </svg>`;
-  }
-  return `
-    <svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="640" height="360" fill="#F2F9FB"/>
-      <g stroke="#0F172A" stroke-opacity="0.07" stroke-width="1">
-        <path d="M60 90H580M60 150H580M60 210H580M60 270H580"/>
-      </g>
-      <rect x="96" y="180" width="44" height="90" rx="8" fill="#10B981" fill-opacity="0.72"/>
-      <rect x="170" y="142" width="44" height="128" rx="8" fill="#059669" fill-opacity="0.82"/>
-      <rect x="244" y="164" width="44" height="106" rx="8" fill="#0284C7" fill-opacity="0.78"/>
-      <rect x="318" y="114" width="44" height="156" rx="8" fill="#0D9488" fill-opacity="0.85"/>
-      <rect x="392" y="152" width="44" height="118" rx="8" fill="#0284C7" fill-opacity="0.74"/>
-      <rect x="466" y="128" width="44" height="142" rx="8" fill="#F97316" fill-opacity="0.78"/>
-      <rect x="64" y="36" width="262" height="34" rx="10" fill="#FFFFFF" stroke="#059669" stroke-opacity="0.3"/>
-      <text x="80" y="58" fill="#047857" font-family="monospace" font-size="11.5" font-weight="600">MOBILE AIR QUALITY · PM2.5 / PLC</text>
-    </svg>`;
-}
-
-/* ==========================================================================
    Dynamic Section Renderers
    ========================================================================== */
 function renderArchDetail() {
@@ -882,6 +805,7 @@ function renderPublications() {
 
 function renderPortfolio() {
   const coreGrid = $("#core-projects-grid");
+  const featuredLabGrid = $("#featured-lab-grid");
   const labGrid = $("#lab-projects-grid");
   const lang = state.lang;
 
@@ -901,18 +825,21 @@ function renderPortfolio() {
           : "tag tag-emerald";
 
       return `
-        <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="core-card">
-          <div class="core-visual">${getCoreVisualSvg(p.visual)}</div>
+        <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="core-card core-card-editorial">
           <div class="core-body">
             <div class="core-meta">
-              <span class="${tagClass}">
-                <span class="status-dot ${dotClass}"></span>
-                ${escapeHtml(p.badge)}
-              </span>
+              <div class="core-meta-row">
+                <span class="core-code">${escapeHtml(p.code)}</span>
+                <span class="${tagClass}">
+                  <span class="status-dot ${dotClass}"></span>
+                  ${escapeHtml(p.badge)}
+                </span>
+              </div>
               <span class="mono-micro">${escapeHtml(p.cta[lang] || p.cta.id)}</span>
             </div>
             <h3>${escapeHtml(p.title[lang] || p.title.id)}</h3>
             <p>${escapeHtml(p.desc[lang] || p.desc.id)}</p>
+            <div class="core-artifact">${escapeHtml(p.artifact[lang] || p.artifact.en)}</div>
             <div class="core-tags">
               ${p.tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
             </div>
@@ -920,6 +847,36 @@ function renderPortfolio() {
         </a>
       `;
     }).join("");
+  }
+
+  if (featuredLabGrid) {
+    const liveTxt = lang === "en" ? "Open Live Lab ↗" : "Buka Lab Live ↗";
+    featuredLabGrid.innerHTML = FEATURED_LABS.map(
+      (p) => `
+      <article class="featured-lab-card">
+        <a href="${escapeHtml(p.demoUrl)}" target="_blank" rel="noopener noreferrer" class="lab-shot-frame" aria-label="${escapeHtml(p.title[lang] || p.title.en)}">
+          <img src="${escapeHtml(p.screenshot)}" alt="${escapeHtml(p.title[lang] || p.title.en)}" loading="lazy" decoding="async" />
+        </a>
+        <div class="featured-lab-body">
+          <div class="lab-head">
+            <span class="tag tag-emerald">${escapeHtml(p.lang)}</span>
+            <span class="mono-micro">@sandikala/${escapeHtml(p.name)}</span>
+          </div>
+          <h3>${escapeHtml(p.title[lang] || p.title.en)}</h3>
+          <p>${escapeHtml(p.desc[lang] || p.desc.en)}</p>
+          <div class="lab-foot">
+            <div class="core-tags" style="border-top: none; padding-top: 0;">
+              ${p.tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
+            </div>
+            <div class="lab-links">
+              <a href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer" class="mono-micro">Repo ↗</a>
+              <a href="${escapeHtml(p.demoUrl)}" target="_blank" rel="noopener noreferrer" class="hl-link">${escapeHtml(liveTxt)}</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    `
+    ).join("");
   }
 
   if (labGrid) {
@@ -1000,14 +957,6 @@ function applyLanguage(lang) {
     );
   }
 
-  const cmdInput = $("#cmd-input");
-  if (cmdInput) {
-    cmdInput.placeholder =
-      lang === "en"
-        ? "Jump to section, search papers, copy email, switch language..."
-        : "Lompat ke bagian, cari publikasi, salin email, ganti bahasa...";
-  }
-
   const inqName = $("#inq-name");
   const inqOrg = $("#inq-org");
   const inqMsg = $("#inq-message");
@@ -1038,7 +987,7 @@ function applyLanguage(lang) {
 }
 
 /* ==========================================================================
-   Citation Modal, OpenAlex Sync, Contact Composer & Command Palette
+   Citation Modal & Contact Composer
    ========================================================================== */
 function openCiteModal(pubId) {
   const pub = PUBLICATIONS.find((p) => p.id === pubId);
@@ -1114,40 +1063,6 @@ function initInteractions() {
     if (e.target.id === "cite-modal") closeCite();
   });
 
-  // Live OpenAlex Sync
-  $("#sync-openalex-btn")?.addEventListener("click", async (e) => {
-    const btn = e.currentTarget;
-    btn.classList.add("spinning");
-    btn.disabled = true;
-    try {
-      const res = await fetch(`https://api.openalex.org/authors/${PROFILE.openAlexId}`);
-      if (!res.ok) throw new Error("offline");
-      const data = await res.json();
-      if (typeof data.works_count === "number") $("#metric-works").textContent = `${data.works_count}+`;
-      if (typeof data.cited_by_count === "number" && data.cited_by_count > 230) {
-        $("#metric-citations").textContent = `${data.cited_by_count}`;
-      }
-      if (typeof data.summary_stats?.h_index === "number" && data.summary_stats.h_index > 9) {
-        $("#metric-hindex").textContent = String(data.summary_stats.h_index);
-      }
-      $("#sync-openalex-text").textContent = state.lang === "en" ? "Verified ✓" : "Live ✓";
-      showToast(
-        state.lang === "en"
-          ? `OpenAlex live: ${data.works_count} works · ${data.cited_by_count} cites (Scholar: 230 · h-index 9)`
-          : `OpenAlex live: ${data.works_count} karya · ${data.cited_by_count} sitasi (Scholar: 230 · h-index 9)`
-      );
-    } catch {
-      showToast(
-        state.lang === "en"
-          ? "Showing cached verified metrics."
-          : "Menampilkan metrik terverifikasi tersimpan."
-      );
-    } finally {
-      btn.classList.remove("spinning");
-      btn.disabled = false;
-    }
-  });
-
   // Contact Topic & Mailto Composer
   const topicInput = $("#inq-topic");
   $$("#topic-cards .why-item").forEach((btn) => {
@@ -1200,94 +1115,9 @@ function initInteractions() {
     );
   });
 
-  // Command Palette (Ctrl+K)
-  const cmdModal = $("#cmd-modal");
-  const cmdInput = $("#cmd-input");
-  const cmdList = $("#cmd-list");
-  let items = [];
-  let selIdx = 0;
-
-  function getCommands() {
-    const en = state.lang === "en";
-    return [
-      { label: en ? "Go to 3D Sensing Hero" : "Ke Visualisasi 3D Hero", sub: "#hero", run: () => (location.hash = "#hero") },
-      { label: en ? "Go to About & Bio" : "Ke Profil & Biografi", sub: "#about", run: () => (location.hash = "#about") },
-      { label: en ? "Go to Research & Publications" : "Ke Riset & Publikasi", sub: "#research", run: () => (location.hash = "#research") },
-      { label: en ? "Go to Core Science & Open Lab" : "Ke Karya & Portal TRM", sub: "#portfolio", run: () => (location.hash = "#portfolio") },
-      { label: en ? "Go to CV & Academic Journey" : "Ke CV & Rekam Jejak", sub: "#cv", run: () => (location.hash = "#cv") },
-      { label: en ? "Go to Connect & Collaborate" : "Ke Kolaborasi & Kontak", sub: "#contact", run: () => (location.hash = "#contact") },
-      { label: en ? "Copy Official Email" : "Salin Email Resmi", sub: PROFILE.email, run: () => copyText(PROFILE.email, en ? `Copied: ${PROFILE.email}` : `Disalin: ${PROFILE.email}`) },
-      { label: en ? "Switch Language (ID / EN)" : "Ganti Bahasa (ID / EN)", sub: state.lang === "id" ? "English" : "Indonesia", run: () => applyLanguage(state.lang === "id" ? "en" : "id") },
-      { label: en ? "Print CV / Export PDF" : "Cetak CV / Ekspor PDF", sub: "Print", run: () => window.print() },
-      ...PUBLICATIONS.slice(0, 5).map((p) => ({
-        label: p.title,
-        sub: `${p.year} · ${p.badge}`,
-        run: () => openCiteModal(p.id),
-      })),
-    ];
-  }
-
-  function renderCmd(q = "") {
-    const query = q.trim().toLowerCase();
-    items = getCommands().filter((c) => !query || `${c.label} ${c.sub}`.toLowerCase().includes(query));
-    selIdx = 0;
-    cmdList.innerHTML = items
-      .map(
-        (c, i) => `
-      <li>
-        <button type="button" class="cmd-item ${i === 0 ? "selected" : ""}" data-cmd-idx="${i}">
-          <span>${escapeHtml(c.label)}</span>
-          <span class="cmd-item-sub">${escapeHtml(c.sub)}</span>
-        </button>
-      </li>`
-      )
-      .join("");
-  }
-
-  const openCmd = () => {
-    cmdModal.hidden = false;
-    cmdInput.value = "";
-    renderCmd("");
-    setTimeout(() => cmdInput.focus(), 10);
-  };
-  const closeCmd = () => (cmdModal.hidden = true);
-  const execCmd = (i) => {
-    const it = items[i];
-    closeCmd();
-    if (it) it.run();
-  };
-
-  $("#cmd-open-btn")?.addEventListener("click", openCmd);
-  cmdModal?.addEventListener("click", (e) => {
-    if (e.target === cmdModal) closeCmd();
-  });
-  cmdInput?.addEventListener("input", (e) => renderCmd(e.target.value));
-  cmdInput?.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      selIdx = (selIdx + 1) % Math.max(1, items.length);
-      $$(".cmd-item", cmdList).forEach((el, i) => el.classList.toggle("selected", i === selIdx));
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      selIdx = (selIdx - 1 + Math.max(1, items.length)) % Math.max(1, items.length);
-      $$(".cmd-item", cmdList).forEach((el, i) => el.classList.toggle("selected", i === selIdx));
-    } else if (e.key === "Enter") {
-      e.preventDefault();
-      execCmd(selIdx);
-    }
-  });
-  cmdList?.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-cmd-idx]");
-    if (b) execCmd(Number(b.dataset.cmdIdx));
-  });
-
   document.addEventListener("keydown", (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-      e.preventDefault();
-      cmdModal.hidden ? openCmd() : closeCmd();
-    } else if (e.key === "Escape") {
-      if (!cmdModal.hidden) closeCmd();
-      if (!$("#cite-modal").hidden) closeCite();
+    if (e.key === "Escape" && !$("#cite-modal").hidden) {
+      closeCite();
     }
   });
 }
